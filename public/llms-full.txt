@@ -178,6 +178,17 @@ Sohail built the glasses and phone app (gestures, chunked microphone audio, the 
 
 Technologies: TypeScript, Even Hub SDK, React, FastAPI, SQLite, ElevenLabs, StepFun, Fetch.ai, ASI:One, Railway
 
+### Looped Transformer Study: Can a Neural Network Learn How Long to Think?
+https://github.com/SohailGidwani/CSCI-566-Project
+https://sohailgidwani.app/projects/looped-transformer
+Final report (PDF): https://github.com/SohailGidwani/CSCI-566-Project/blob/f6b2d4d95af60a97cf78b059ef107a301183b5f6/report/final/CSCI566_Final_Report_Group46.pdf
+
+USC CSCI 566 (Deep Learning) group project, Fall 2026 (October 20 to December 7), led by Sohail with Manaswi Kalyan, Aditya Raj Vepamaninti and Tyler Davis. A looped Transformer applies one shared layer repeatedly, so it could in principle spend more loops on harder inputs. The question was whether it learns to spend more loops when the steps of a problem cannot be regrouped. Each puzzle is a 24-node, 32-edge graph with exactly one path between two queried nodes, and the answer combines the path's edge labels left to right under either the associative group S3 or a non-associative Latin square; both rules share every graph, query and label. The plan required a fixed-loop solver to reach 90% held-out accuracy at every path depth before a PonderNet-style stopping head would be trained. That gate was never met. The final structured model (run 037) fit 99.0% / 97.8% of its training puzzles (S3 / Latin) but scored 21.0% / 18.3% on fresh ones, close to always answering the most common class (17.3% / 17.0%), at every depth including a single edge, and extra loops did not help. Thirteen controlled experiments located the failure: the original model largely ignored which nodes were queried (391 of 400 answers unchanged when the query changed); a separate model given the node matching and trained on one-edge puzzles answered both queries right on all 400 fresh graphs, including after renaming nodes and reordering edges, but the same design trained on mixed depths memorized again; and with the path's labels given in order and no graph, S3 reached 31.3% against 12.3% for the constant class while Latin stayed at 16.3% against 17.5%, the only place the two rules separated (one seed, so suggestive only). The stopping head was never trained, and depths 7 to 12 were held back and never opened, so the adaptive-computation question remains open. Leakage audits checked that simple input features do not reveal depth and caught a depth-one cue in the structured input; pass/fail criteria were fixed before each run; every number in the report is generated from logged run files.
+
+Sohail led the project, designed the model and stopping-head plan, ran every training and evaluation job on an M4 Pro, designed the diagnostic experiments after the first pilots, merged all pull requests, and assembled the midterm report, the poster and the final report. Manaswi built the data pipeline and puzzle generator, Aditya the leakage audit and evaluation, and Tyler the run infrastructure and CI.
+
+Technologies: Python, PyTorch, scikit-learn, NetworkX, Matplotlib, GitHub Actions, Apple MPS
+
 ### Knowledge Hub: Semantic Search & Study Assistant
 https://github.com/SohailGidwani/knowledge_hub
 https://sohailgidwani.app/projects/knowledge-hub

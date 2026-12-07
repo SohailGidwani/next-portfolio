@@ -353,6 +353,30 @@ function FootnoteGlyph() {
   )
 }
 
+/**
+ * Looped Transformer: a puzzle goes into one shared layer that runs again and
+ * again, and the answer is right on a puzzle it trained on, wrong on a new one.
+ */
+function LoopedGlyph() {
+  const C = 7
+  return (
+    <>
+      <Stage x={4} y={25} w={54} text="GRAPH" at={{ cycle: C, phase: 0 }} />
+      <Wire d="M 58 36 L 82 36" at={{ cycle: C, phase: 0.5 }} />
+      {/* One layer, lit twice: the same weights run every loop. */}
+      <Stage x={82} y={25} w={74} text="ONE LAYER" accent at={{ cycle: C, phase: 1 }} variant="twice" />
+      <Wire d="M 138 25 C 138 8, 100 8, 100 25" at={{ cycle: C, phase: 1.7 }} dashed />
+      <text x={144} y={13} className="font-mono" style={{ ...chipText, fill: "var(--muted)" }}>
+        ×8
+      </text>
+      <Wire d="M 156 36 C 170 36, 170 15, 184 15" at={{ cycle: C, phase: 3.2 }} accent />
+      <Wire d="M 156 36 C 170 36, 170 57, 184 57" at={{ cycle: C, phase: 3.2 }} />
+      <Stage x={184} y={4} w={104} text="SEEN: RIGHT" accent at={{ cycle: C, phase: 3.8 }} variant="pass" />
+      <Stage x={184} y={46} w={104} text="NEW: WRONG" at={{ cycle: C, phase: 4.3 }} variant="fail" />
+    </>
+  )
+}
+
 const GLYPHS: Record<string, { render: () => React.ReactElement; label: string }> = {
   portage: {
     render: PortageGlyph,
@@ -363,6 +387,11 @@ const GLYPHS: Record<string, { render: () => React.ReactElement; label: string }
     render: FootnoteGlyph,
     label:
       "Diagram: audio from the glasses is transcribed and matched against a company glossary, and a card shows what the word means and who to ask.",
+  },
+  "looped-transformer": {
+    render: LoopedGlyph,
+    label:
+      "Diagram: a puzzle graph goes into one shared layer that runs eight times; the answer is right on a puzzle it trained on and wrong on a new one.",
   },
   "knowledge-hub": {
     render: KnowledgeHubGlyph,

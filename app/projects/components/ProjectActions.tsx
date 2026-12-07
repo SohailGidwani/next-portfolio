@@ -8,7 +8,7 @@ type ProjectActionsProps = {
   proofHref?: string
   proofLabel?: string
   /** Extra outbound links, such as a recorded demo or a hackathon listing. */
-  links?: { href: string; label: string; icon?: "play" | "external" }[]
+  links?: { href: string; label: string; icon?: "play" | "external" | "file" }[]
   className?: string
 }
 
@@ -61,7 +61,13 @@ export default function ProjectActions({
       ) : null}
       {links.map((link) => (
         <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer" className={secondary}>
-          {link.icon === "play" ? <Play className="h-4 w-4" aria-hidden /> : <ExternalLink className="h-4 w-4" aria-hidden />}
+          {link.icon === "play" ? (
+            <Play className="h-4 w-4" aria-hidden />
+          ) : link.icon === "file" ? (
+            <FileText className="h-4 w-4" aria-hidden />
+          ) : (
+            <ExternalLink className="h-4 w-4" aria-hidden />
+          )}
           {link.label}
         </a>
       ))}

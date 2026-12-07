@@ -159,6 +159,22 @@
       "type": "application"
     },
     {
+      "name": "Looped Transformer Study",
+      "description": "USC CSCI 566 group project asking whether a looped Transformer learns to spend more loops on puzzles whose steps cannot be regrouped. The model memorized its training puzzles instead, so 13 controlled experiments located where it broke; the stopping question stays open.",
+      "highlights": [
+        "Led a team of four; designed the looped Transformer and ran every training and evaluation job on an M4 Pro",
+        "Final model fit 99.0% / 97.8% of training puzzles (S3 / Latin) but 21.0% / 18.3% of new ones, against 17.3% / 17.0% for always answering the most common class",
+        "Designed the diagnostic experiments: the query was ignored (391/400 answers unchanged), supplied node matching fixed one-edge lookup (800/800), and ordered labels were partly learnable for S3 only",
+        "Approved each experiment's pass/fail criteria before it ran, and assembled a final report in which every number is generated from logged run files"
+      ],
+      "keywords": ["PyTorch", "Transformers", "scikit-learn", "NetworkX", "Matplotlib", "GitHub Actions"],
+      "startDate": "2026-10-20",
+      "endDate": "2026-12-07",
+      "url": "https://sohailgidwani.app/projects/looped-transformer",
+      "roles": ["Project lead"],
+      "type": "research"
+    },
+    {
       "name": "Knowledge Hub",
       "description": "Document management with OCR, semantic search (pgvector), and RAG Q&A via local LLM (Ollama). Built for personal USC coursework management.",
       "highlights": [

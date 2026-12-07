@@ -361,12 +361,14 @@ export default function ProjectImageLightbox({
               />
             </div>
 
+            {/* One image (the CSCI 566 poster) has nowhere to step to: the steppers
+                hide but keep their space, so the image box stays the same size. */}
             <div className="flex items-center justify-between gap-3">
               <button
                 type="button"
                 onClick={() => move(-1)}
                 aria-label="Previous image"
-                className="inline-flex min-h-10 items-center gap-2 rounded border border-white/20 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform active:scale-[0.98]"
+                className={`inline-flex min-h-10 items-center gap-2 rounded border border-white/20 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform active:scale-[0.98] ${images.length > 1 ? "" : "invisible"}`}
               >
                 <ChevronLeft className="h-4 w-4" />
                 Previous
@@ -378,7 +380,7 @@ export default function ProjectImageLightbox({
                 type="button"
                 onClick={() => move(1)}
                 aria-label="Next image"
-                className="inline-flex min-h-10 items-center gap-2 rounded border border-white/20 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform active:scale-[0.98]"
+                className={`inline-flex min-h-10 items-center gap-2 rounded border border-white/20 px-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-transform active:scale-[0.98] ${images.length > 1 ? "" : "invisible"}`}
               >
                 Next
                 <ChevronRight className="h-4 w-4" />

@@ -5,6 +5,7 @@ import imagecaption from "@/public/images/BE-Project.jpg"
 import blogsite from "@/public/images/BlogSite.jpg"
 import techupdates from "@/public/images/Tech Updates.png"
 import cotfaithfulness from "@/public/images/cot_faithfulness.jpeg"
+import loopedTransformer from "@/public/images/looped-transformer/poster.png"
 import type { StaticImageData } from "next/image"
 
 export interface ProjectData {
@@ -54,6 +55,20 @@ export const projects: ProjectData[] = [
     tags: ["TypeScript", "FastAPI", "Even G2", "ElevenLabs", "Fetch.ai"],
     github: "https://github.com/SohailGidwani/Footnote",
     featured: false,
+  },
+  {
+    id: "looped-transformer",
+    title: "Looped Transformer Study",
+    kind: "ML Research",
+    shortDescription: "Can a neural network learn how long to think? We asked a looped Transformer, and it memorized instead.",
+    description:
+      "A CSCI 566 group project I led at USC. Matched graph puzzles under two rules, one that can be regrouped and one that can't. The model fit its training puzzles but not new ones, so we ran controlled experiments to find where it broke.",
+    // What we did, not raw accuracy: a card reader takes "21% on new puzzles" as "doesn't work".
+    outcome: "Led a team of four · 13 experiments to find where it broke",
+    image: loopedTransformer,
+    tags: ["PyTorch", "Transformers", "scikit-learn", "Research"],
+    github: "https://github.com/SohailGidwani/CSCI-566-Project",
+    featured: true,
   },
   {
     id: "knowledge-hub",
@@ -119,6 +134,6 @@ export const projects: ProjectData[] = [
     image: techupdates,
     tags: ["Flask", "Azure OpenAI", "Qdrant", "React"],
     github: "https://github.com/SohailGidwani/Project-TechUpdates",
-    featured: true,
+    featured: false,
   },
 ]

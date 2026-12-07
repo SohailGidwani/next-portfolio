@@ -27,6 +27,7 @@ const KNOWLEDGE_HUB: UsedIn = { label: "Knowledge Hub", href: "/projects/knowled
 const SCRIBEGLOBE: UsedIn = { label: "ScribeGlobe", href: "/projects/scribeglobe" }
 const TECH_UPDATES: UsedIn = { label: "Tech Updates", href: "/projects/tech-updates" }
 const COT: UsedIn = { label: "CoT Faithfulness", href: "/projects/cot-faithfulness" }
+const LOOPED: UsedIn = { label: "Looped Transformer Study", href: "/projects/looped-transformer" }
 const THIS_SITE: UsedIn = { label: "This site" }
 
 export const SKILL_EVIDENCE: Record<string, UsedIn[]> = {
@@ -41,9 +42,9 @@ export const SKILL_EVIDENCE: Record<string, UsedIn[]> = {
   Docker: [PORTAGE, KNOWLEDGE_HUB],
   // Sohail: Pandas and scikit-learn at Keck.
   Pandas: [KECK],
-  PyTorch: [MEMOIR, JEPA],
+  PyTorch: [MEMOIR, JEPA, LOOPED],
   OpenCV: [{ ...KNOWLEDGE_HUB, detail: "OCR pipeline" }],
-  "Scikit-learn": [KECK],
+  "Scikit-learn": [KECK, { ...LOOPED, detail: "structured-input audit" }],
   FastAPI: [PORTAGE],
   // Sohail: AskPandaAI first ran on EC2, S3 and API Gateway, before the move to Azure.
   AWS: [{ ...IIFL, detail: "AskPandaAI on EC2, S3" }],

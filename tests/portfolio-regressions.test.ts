@@ -58,6 +58,7 @@ describe("server-first project routes", () => {
     "app/projects/page.tsx",
     "app/projects/portage/page.tsx",
     "app/projects/footnote/page.tsx",
+    "app/projects/looped-transformer/page.tsx",
     "app/projects/knowledge-hub/page.tsx",
     "app/projects/cot-faithfulness/page.tsx",
     "app/projects/image-captioning/page.tsx",

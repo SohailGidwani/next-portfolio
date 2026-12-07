@@ -69,6 +69,26 @@ const projects = [
     status: 'built at LA Hacks 2026 (17-18 October); the hosted services are stopped, so the demo video and code are the record',
   },
   {
+    name: 'Looped Transformer Study',
+    slug: 'looped-transformer',
+    url: `${SITE}/projects/looped-transformer`,
+    github: 'https://github.com/SohailGidwani/CSCI-566-Project',
+    report: 'https://github.com/SohailGidwani/CSCI-566-Project/blob/f6b2d4d95af60a97cf78b059ef107a301183b5f6/report/final/CSCI566_Final_Report_Group46.pdf',
+    type: 'research',
+    team: ['Sohail Gidwani (lead)', 'Manaswi Kalyan', 'Aditya Raj Vepamaninti', 'Tyler Davis'],
+    description:
+      'USC CSCI 566 group project, "Can a Neural Network Learn How Long to Think?". A looped Transformer on matched graph puzzles under the associative S3 group and a non-associative Latin square fit its training puzzles but not new ones, so the learned stopping head was never trained; 13 controlled experiments located where it broke.',
+    highlights: [
+      'Final model (run 037) fit 99.0% / 97.8% of training puzzles (S3 / Latin) but scored 21.0% / 18.3% on new ones, against 17.3% / 17.0% for always answering the most common class, at every path depth',
+      'The original model largely ignored the query: 391 of 400 answers unchanged when the queried nodes changed',
+      'A separate model given the node matching and trained on one-edge puzzles answered both queries right on all 400 fresh graphs; trained on mixed depths, the same design memorized again',
+      'With the path labels given in order and no graph, S3 reached 31.3% vs 12.3% for the constant class and Latin 16.3% vs 17.5%: the only place the rules separated (one seed, suggestive only)',
+      'Sohail led the project, designed the model, ran every training job on an M4 Pro, designed the diagnostic experiments, merged all pull requests, and assembled the reports and the poster',
+    ],
+    tags: ['Python', 'PyTorch', 'scikit-learn', 'NetworkX', 'Matplotlib', 'GitHub Actions'],
+    status: 'complete (final report submitted 7 December 2026); the adaptive-computation question remains open, one seed throughout',
+  },
+  {
     name: 'Knowledge Hub',
     slug: 'knowledge-hub',
     url: `${SITE}/projects/knowledge-hub`,
@@ -436,6 +456,7 @@ const links = {
   projects: {
     'portage': `${SITE}/projects/portage`,
     'footnote': `${SITE}/projects/footnote`,
+    'looped-transformer': `${SITE}/projects/looped-transformer`,
     'knowledge-hub': `${SITE}/projects/knowledge-hub`,
     'cot-faithfulness': `${SITE}/projects/cot-faithfulness`,
     'image-captioning': `${SITE}/projects/image-captioning`,
@@ -451,6 +472,7 @@ const links = {
     repos: {
       'portage': 'https://github.com/SohailGidwani/Portage',
       'footnote': 'https://github.com/SohailGidwani/Footnote',
+      'looped-transformer': 'https://github.com/SohailGidwani/CSCI-566-Project',
       'knowledge-hub': 'https://github.com/SohailGidwani/knowledge_hub',
       'cot-faithfulness': 'https://github.com/SohailGidwani/cot_faithfulness',
       'image-captioning': 'https://github.com/SohailGidwani/Image-Caption',
