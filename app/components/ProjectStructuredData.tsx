@@ -27,6 +27,22 @@ export default function ProjectStructuredData() {
     },
     {
       "@type": "CreativeWork",
+      "name": "Looped Transformer Study - Can a Neural Network Learn How Long to Think?",
+      "description": "USC CSCI 566 group project led by Sohail Gidwani. A looped Transformer on matched graph puzzles under an associative and a non-associative rule fit its training puzzles but not new ones, so 13 controlled experiments located where it broke; the learned stopping question remains open.",
+      "author": { "@id": "https://sohailgidwani.app/#person" },
+      "contributor": [
+        { "@type": "Person", "name": "Manaswi Kalyan" },
+        { "@type": "Person", "name": "Aditya Raj Vepamaninti" },
+        { "@type": "Person", "name": "Tyler Davis" }
+      ],
+      "url": "https://sohailgidwani.app/projects/looped-transformer",
+      "codeRepository": "https://github.com/SohailGidwani/CSCI-566-Project",
+      "keywords": ["PyTorch", "Looped Transformers", "Adaptive Computation", "scikit-learn", "Deep Learning"],
+      "dateCreated": "2026",
+      "genre": "Deep Learning Research Project"
+    },
+    {
+      "@type": "CreativeWork",
       "name": "Knowledge Hub - AI-Powered Document Management",
       "description": "Document management system with OCR, semantic search, and RAG-powered question answering.",
       "author": { "@id": "https://sohailgidwani.app/#person" },

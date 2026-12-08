@@ -86,7 +86,7 @@ const projects = [
       'Sohail led the project, designed the model, ran every training job on an M4 Pro, designed the diagnostic experiments, merged all pull requests, and assembled the reports and the poster',
     ],
     tags: ['Python', 'PyTorch', 'scikit-learn', 'NetworkX', 'Matplotlib', 'GitHub Actions'],
-    status: 'complete (final report submitted 7 December 2026); the adaptive-computation question remains open, one seed throughout',
+    status: 'complete (final report frozen 7 December 2026); the adaptive-computation question remains open, one seed throughout',
   },
   {
     name: 'Knowledge Hub',
