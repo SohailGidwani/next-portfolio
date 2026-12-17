@@ -8,7 +8,7 @@ const EASE_OUT = [0.25, 1, 0.5, 1] as const // --ease-out-soft
 
 // Three labelled inputs on the left, fused in the middle, the diagnosis on
 // the right. Sized to sit beside the card text at the same height as the
-// Neuro-Var-JEPA slice.
+// Variational JEPA slice.
 const W = 164
 const H = 160
 const TILE = 32

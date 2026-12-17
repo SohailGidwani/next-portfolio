@@ -14,7 +14,7 @@ export type ResearchStatus =
   | "planned"
   | "published"
 
-/** paper: accepted or published. study: ongoing work with no paper yet. */
+/** paper: submitted, accepted or published. study: ongoing work with no paper yet. */
 export type ResearchKind = "paper" | "study" | "extension"
 
 export interface ResearchMetric {
@@ -95,27 +95,29 @@ export const research: ResearchEntry[] = [
     ],
   },
   {
-    id: "neuro-var-jepa",
-    kind: "study",
+    id: "variational-jepa",
+    kind: "paper",
     parentId: null,
-    shortTitle: "Neuro-Var-JEPA",
-    title: "Self-supervised 3D Vision Transformer encoders for brain MRI",
-    // Settled findings only: Phase 3 (region ordering, cohort transfer) has
-    // no result yet, and the work is comparative, so nothing here may claim
-    // clinical usefulness or a win over volumetric baselines.
+    shortTitle: "Variational JEPA",
+    title: "Variational JEPA for Dementia Staging From Brain MRI: A Low-Data Advantage",
+    // Submitted to IEEE ISBI 2027 (4-page paper #191), Sohail second author.
+    // Numbers and wording come from the submitted manuscript only: "generally
+    // stronger" at 25% (27 of the 48 intervals excluded zero), not "beats".
+    // The earlier "82 pre-training runs" and the anatomical-order follow-up
+    // are not in the paper and stay off the site.
     summary:
-      "Pre-trains 3D Vision Transformers on unlabeled brain MRI by predicting hidden regions in embedding space, then probes them for Alzheimer's staging, dementia detection and brain age. A variational objective beats the deterministic baseline on all three tasks at 25% of the pre-training data but loses at full data. Cross-cohort transfer is in progress.",
-    status: "in-progress",
+      "Second-author paper with USC and NIMHANS. A 3D Vision Transformer pre-trained on unlabeled brain MRI with a variational JEPA objective, against a matched deterministic Neuro-JEPA. With 25% of the data the variational models were generally stronger; with all of it the deterministic model led on three of four tasks.",
+    status: "in-review",
     year: "2026",
-    venue: "Keck School of Medicine of USC",
+    venue: "IEEE ISBI 2027",
     tags: ["Self-supervised", "3D ViT", "JEPA", "Brain MRI", "PyTorch"],
-    // No write-up yet, so the card is not a link and the entry stays out of
-    // the sitemap and structured data.
+    // No write-up until the paper is accepted, so the card is not a link and
+    // the entry stays out of the sitemap and structured data.
     href: null,
     metrics: [
       { value: "16,024", label: "T1 MRI scans" },
       { value: "4", label: "Cohorts" },
-      { value: "82", label: "Pre-training runs" },
+      { value: "45 / 48", label: "Low-data estimates in favor" },
     ],
   },
 ]

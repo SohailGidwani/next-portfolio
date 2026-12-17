@@ -37,7 +37,7 @@ function StatusBadge({ status }: { status: ResearchEntry["status"] }) {
 // easier to see than to read. It replays when a mouse moves onto the card.
 const CARD_VISUALS: Record<string, ComponentType<{ replay: number }>> = {
   "memoir-vlm-alzheimers-vqa": MemoirFusion,
-  "neuro-var-jepa": JepaPatches,
+  "variational-jepa": JepaPatches,
 }
 
 function ResearchCard({ entry }: { entry: ResearchEntry }) {
