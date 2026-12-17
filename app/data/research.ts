@@ -111,9 +111,9 @@ export const research: ResearchEntry[] = [
     year: "2026",
     venue: "IEEE ISBI 2027",
     tags: ["Self-supervised", "3D ViT", "JEPA", "Brain MRI", "PyTorch"],
-    // No write-up until the paper is accepted, so the card is not a link and
-    // the entry stays out of the sitemap and structured data.
-    href: null,
+    // A short page while it is under review (no PDF or citation yet). The
+    // href puts it in the sitemap and the /research item list.
+    href: "/research/variational-jepa",
     metrics: [
       { value: "16,024", label: "T1 MRI scans" },
       { value: "4", label: "Cohorts" },

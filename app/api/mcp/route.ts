@@ -384,7 +384,7 @@ const research = [
   {
     title: 'Variational JEPA for Dementia Staging From Brain MRI: A Low-Data Advantage',
     slug: 'variational-jepa',
-    url: `${SITE}/research`,
+    url: `${SITE}/research/variational-jepa`,
     institution: 'Keck School of Medicine of USC (Imaging Genetics Center) with NIMHANS, India',
     status: 'submitted to IEEE ISBI 2027 (4-page paper), under review; second author',
     authors: ['Tamoghna Chattopadhyay', 'Sohail H. Gidwani', 'Sophia I. Thomopoulos', 'Himanshu Joshi', 'Ganesan Venkatasubramanian', 'John P. John', 'Paul M. Thompson'],
@@ -490,6 +490,7 @@ const links = {
   },
   research: {
     'memoir-vlm-alzheimers-vqa': `${SITE}/research/memoir-vlm-alzheimers-vqa`,
+    'variational-jepa': `${SITE}/research/variational-jepa`,
     'cot-faithfulness': `${SITE}/projects/cot-faithfulness`,
   },
   github: {
