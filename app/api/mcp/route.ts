@@ -186,6 +186,7 @@ const experience = [
       'RAG-based VQA: FAISS retrieval + cross-encoder rerank + LLM answer generation over retrieved captions (Mistral 7B, Gemma 4 26B MoE, MedGemma 1.5 4B); a leakage audit showed LLMs add no diagnostic accuracy once caption labels are masked, so the encoder does diagnosis and the RAG layer is an interpretable interface',
       'Two-stage training: CLIP contrastive pre-training → multi-task fine-tuning across five heads; modality ablation across 7 combinations with paired-bootstrap significance testing',
       'Variational JEPA: self-supervised 3D Vision Transformer pipeline over 16,024 T1 brain MRI scans from four cohorts; with 25% of the pre-training data the variational objective was generally stronger than a matched deterministic Neuro-JEPA, which led on 3 of 4 tasks at full data. Second-author paper submitted to IEEE ISBI 2027',
+      'Confidence Cones: the uncertainty band around accuracy versus training-set size was 7.1 to 14.4 times wider when the encoder was retrained from scratch than when it was frozen; pretrained initialization avoided most of it. Second-author paper submitted to Frontiers in Applied Mathematics and Statistics',
     ],
     researchUrl: `${SITE}/research/memoir-vlm-alzheimers-vqa`,
     publicationUrl: 'https://www.frontiersin.org/journals/computational-neuroscience/articles/10.3389/fncom.2026.1902258/full',
@@ -406,6 +407,30 @@ const research = [
     dataset: '16,024 T1-weighted scans from 7,513 subjects in ADNI, NACC, OASIS-3 and NIMHANS',
   },
   {
+    title: 'How Much Does AI Model Performance Vary with Training Sample Size? A Study of Diagnostic Classifiers, Data Scaling Laws, and Confidence Cones',
+    slug: 'confidence-cones',
+    url: `${SITE}/research/confidence-cones`,
+    institution: 'Keck School of Medicine of USC (Imaging Genetics Center)',
+    status: 'submitted to Frontiers in Applied Mathematics and Statistics (Original Research, manuscript 2054250), under review; second author',
+    authors: ['Tamoghna Chattopadhyay', 'Sohail H. Gidwani', 'Kartik Shelar', 'Sophia I. Thomopoulos', 'Paul M. Thompson'],
+    year: 2026,
+    summary: 'Models the uncertainty band (confidence cone) around classifier AUC as training-set size grows, separating a frozen-encoder cone from a from-scratch cone with the law of total variance, for Alzheimer\'s disease versus control classification on brain MRI.',
+    keyResults: [
+      'The from-scratch cone was 7.1 to 14.4 times wider than the frozen cone at every training size (50 draws per size, N = 50 to 800, three architectures)',
+      'Adapter training (1.0x) and fine-tuning four blocks of an 86M-parameter backbone (1.2x) stayed close to frozen; random initialization widened the cone 10.6x',
+      'From-scratch width followed N^-0.314 (95% CI -0.390 to -0.242), excluding the -0.5 rate of sampling alone',
+      'Training stochasticity accounted for 22 to 51% of the from-scratch variance, depending on architecture',
+      'Across 23 encoders, frozen-cone width tracked the covariance-entropy effective rank (|r| 0.92 to 0.94) more than the SNR participation ratio (0.78 to 0.79)',
+    ],
+    methods: [
+      'Law-of-total-variance decomposition with paired frozen and retrained AUC on the same draws',
+      'Draw-family block bootstrap (2,000 resamples) for nested training sets',
+      'Spectral analysis with BBP-admitted modes and a de-collinearised 23-encoder set',
+    ],
+    tags: ['Scaling laws', 'Uncertainty quantification', 'Effective rank', 'Random matrix theory', 'Brain MRI', 'ADNI', 'NACC'],
+    dataset: 'ADNI Alzheimer\'s disease versus cognitively normal (2,822 training scans), with an independent NACC set (3,749 scans) for external validation',
+  },
+  {
     title: 'CoT Faithfulness Analysis in LLMs',
     slug: 'cot-faithfulness',
     url: `${SITE}/projects/cot-faithfulness`,
@@ -491,6 +516,7 @@ const links = {
   research: {
     'memoir-vlm-alzheimers-vqa': `${SITE}/research/memoir-vlm-alzheimers-vqa`,
     'variational-jepa': `${SITE}/research/variational-jepa`,
+    'confidence-cones': `${SITE}/research/confidence-cones`,
     'cot-faithfulness': `${SITE}/projects/cot-faithfulness`,
   },
   github: {

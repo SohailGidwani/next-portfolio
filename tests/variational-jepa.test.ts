@@ -1,7 +1,7 @@
 import fs from "node:fs"
 import path from "node:path"
 import { describe, expect, it } from "vitest"
-import { TASKS } from "@/app/research/variational-jepa/data"
+import { COHORTS, SPLIT, SUBJECTS, TASKS, TEST_SETS, UNDIAGNOSED } from "@/app/research/variational-jepa/data"
 import { research } from "@/app/data/research"
 
 const root = process.cwd()
@@ -46,6 +46,25 @@ describe("Variational JEPA page matches the submitted manuscript", () => {
         expect(v).toBeGreaterThan(lo)
         expect(v).toBeLessThan(hi)
       }
+    }
+  })
+
+  it("copies Table 1 and the splits exactly", () => {
+    expect(COHORTS.map((c) => [c.name, c.scans, c.cn, c.mci, c.dementia, c.age])).toEqual([
+      ["ADNI", 9372, 3202, 4246, 1887, 74.9],
+      ["NACC", 4411, 2318, 732, 1361, 71.4],
+      ["OASIS-3", 1940, 1528, 43, 360, 70.7],
+      ["NIMHANS", 301, 123, 88, 90, 67.2],
+    ])
+    const total = COHORTS.reduce((n, c) => n + c.scans, 0)
+    expect(total).toBe(16024)
+    expect(SPLIT.train + SPLIT.validation + SPLIT.test).toBe(total)
+    expect(SUBJECTS).toBe(7513)
+    expect(TEST_SETS).toEqual({ staging: 4689, binary: 3257, age: 4831 })
+    // The paper's footnote: rows whose diagnoses don't add up to the scans.
+    for (const c of COHORTS) {
+      const missing = c.scans - c.cn - c.mci - c.dementia
+      expect(missing).toBe(UNDIAGNOSED[c.name as keyof typeof UNDIAGNOSED] ?? 0)
     }
   })
 

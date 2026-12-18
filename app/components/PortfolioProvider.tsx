@@ -4,7 +4,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { useScrollSpy } from "@/app/hooks/useScrollSpy"
 
 export const SECTION_IDS = [
-  "hero", "experience", "projects", "education",
+  "hero", "experience", "projects", "research", "education",
   "skills", "about", "triumphs", "contact",
 ] as const
 
@@ -12,6 +12,7 @@ export const TOUR_STEPS = [
   { id: "hero", title: "At a Glance", description: "A high-level snapshot of my focus, impact, and availability." },
   { id: "experience", title: "Experience", description: "Highlights from research and industry work with measurable scope." },
   { id: "projects", title: "Projects", description: "Flagship builds and case studies with outcomes and evidence." },
+  { id: "research", title: "Research", description: "Papers from my research at Keck School of Medicine of USC, published and in review." },
   { id: "education", title: "Education", description: "Academic foundations shaping my AI systems focus." },
   { id: "skills", title: "Capabilities", description: "My AI and systems toolkit, grouped by the work it enables." },
   { id: "about", title: "About", description: "How I approach engineering and the work I want to do next." },

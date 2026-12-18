@@ -46,7 +46,8 @@
         "Architected multimodal pipeline (MEMOIR-VLM) across 2,363 ADNI subjects; 68.2% balanced accuracy on 3-class diagnosis, 91.3% on binary (CN vs Dementia), 78.7% zero-shot on external OASIS-3",
         "Designed missing-modality fusion via cross-attention with stochastic modality dropout; robust inference with any subset of T1, DTI, and clinical inputs (39.4% DTI coverage)",
         "Built end-to-end experimentation infrastructure: two-stage training (CLIP contrastive pre-training → multi-task fine-tuning), modality ablation across 7 combinations, paired-bootstrap significance testing",
-        "Built a self-supervised 3D Vision Transformer (JEPA) pipeline over 16,024 T1 brain MRI scans from four cohorts; with 25% of the pre-training data the variational objective was generally stronger than a matched deterministic baseline, which led at full data. Second author, submitted to IEEE ISBI 2027"
+        "Built a self-supervised 3D Vision Transformer (JEPA) pipeline over 16,024 T1 brain MRI scans from four cohorts; with 25% of the pre-training data the variational objective was generally stronger than a matched deterministic baseline, which led at full data. Second author, submitted to IEEE ISBI 2027",
+        "Measured how classifier accuracy varies with training-set size: the uncertainty band was 7.1 to 14.4 times wider when the encoder was retrained from scratch than when it was frozen, and pretrained initialization avoided most of it. Second author, submitted to Frontiers in Applied Mathematics and Statistics"
       ]
     },
     {
@@ -255,6 +256,11 @@
       "name": "Variational JEPA for Dementia Staging From Brain MRI: A Low-Data Advantage",
       "publisher": "IEEE International Symposium on Biomedical Imaging (ISBI 2027), submitted, under review",
       "summary": "Second author, with T. Chattopadhyay, S. I. Thomopoulos, H. Joshi, G. Venkatasubramanian, J. P. John and P. M. Thompson. 4-page paper, under review."
+    },
+    {
+      "name": "How Much Does AI Model Performance Vary with Training Sample Size? A Study of Diagnostic Classifiers, Data Scaling Laws, and Confidence Cones",
+      "publisher": "Frontiers in Applied Mathematics and Statistics, submitted, under review",
+      "summary": "Second author, with T. Chattopadhyay, K. Shelar, S. I. Thomopoulos and P. M. Thompson. Original Research, manuscript 2054250."
     }
   ],
   "languages": [

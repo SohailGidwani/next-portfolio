@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type ComponentType, type PointerEvent } from "react"
+import { useState, type PointerEvent } from "react"
 import Link from "next/link"
 import { motion } from "framer-motion"
 import {
@@ -12,14 +12,14 @@ import {
 } from "lucide-react"
 import InteractiveCard from "@/app/components/ui/InteractiveCard"
 import PageNav from "@/app/components/PageNav"
-import JepaPatches from "./JepaPatches"
 import { ORCID_URL, SCHOLAR_URL } from "@/app/data/profiles"
-import MemoirFusion from "./MemoirFusion"
+import { CARD_VISUALS } from "./cardVisuals"
 import {
   getResearchRoots,
   getExtensions,
   STATUS_META,
   type ResearchEntry,
+  type ResearchStatus,
 } from "@/app/data/research"
 
 function StatusBadge({ status }: { status: ResearchEntry["status"] }) {
@@ -33,14 +33,20 @@ function StatusBadge({ status }: { status: ResearchEntry["status"] }) {
   )
 }
 
-// A small explainer drawn beside an entry's summary, for work whose idea is
-// easier to see than to read. It replays when a mouse moves onto the card.
-const CARD_VISUALS: Record<string, ComponentType<{ replay: number }>> = {
-  "memoir-vlm-alzheimers-vqa": MemoirFusion,
-  "variational-jepa": JepaPatches,
-}
+// Cards are grouped by where each paper stands. A group of one gets the full
+// width; two or more sit side by side from 1024px up.
+const GROUPS: { label: string; statuses: ResearchStatus[] }[] = [
+  { label: "Published", statuses: ["published"] },
+  { label: "Accepted", statuses: ["accepted"] },
+  { label: "Under review", statuses: ["in-review"] },
+  { label: "In progress", statuses: ["in-progress", "planned"] },
+]
 
-function ResearchCard({ entry }: { entry: ResearchEntry }) {
+/**
+ * `compact` is for a card sharing its row: from 1024px up the visual moves
+ * above the text in its own band, instead of taking a column beside it.
+ */
+function ResearchCard({ entry, compact = false }: { entry: ResearchEntry; compact?: boolean }) {
   const isExtension = entry.kind === "extension"
   const Visual = CARD_VISUALS[entry.id]
   const [replay, setReplay] = useState(0)
@@ -84,7 +90,13 @@ function ResearchCard({ entry }: { entry: ResearchEntry }) {
         </p>
       ) : null}
 
-      <div className={Visual ? "sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8" : undefined}>
+      <div
+        className={
+          Visual
+            ? `sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-8 ${compact ? "lg:flex lg:flex-col lg:gap-0" : ""}`
+            : undefined
+        }
+      >
         <div>
           {/* Title */}
           <h3
@@ -120,7 +132,13 @@ function ResearchCard({ entry }: { entry: ResearchEntry }) {
           ) : null}
         </div>
         {Visual ? (
-          <div className="mt-5 sm:mt-4">
+          <div
+            className={`mt-5 sm:mt-4 ${
+              compact
+                ? "lg:order-first lg:mb-1 lg:flex lg:h-60 lg:items-center lg:justify-center lg:rounded lg:border lg:border-border lg:bg-background lg:px-4 lg:[&>div]:flex-row lg:[&>div]:items-center lg:[&>div]:gap-5"
+                : ""
+            }`}
+          >
             <Visual replay={replay} />
           </div>
         ) : null}
@@ -138,7 +156,8 @@ function ResearchCard({ entry }: { entry: ResearchEntry }) {
         ))}
       </div>
 
-      {/* Footer */}
+      {/* Footer, pinned to the bottom so cards sharing a row line up. */}
+      <div aria-hidden className="grow" />
       <div className="mt-6 flex items-center justify-between gap-3 border-t border-border/60 pt-4">
         <span className="font-mono text-xs uppercase tracking-[0.15em] text-muted-foreground">
           {entry.venue} · {entry.year}
@@ -223,7 +242,7 @@ function LineageRow({
   )
 }
 
-function ResearchGroup({ root, idx }: { root: ResearchEntry; idx: number }) {
+function ResearchGroup({ root, idx, compact }: { root: ResearchEntry; idx: number; compact?: boolean }) {
   const extensions = getExtensions(root.id)
   const rows = [root, ...extensions]
 
@@ -237,8 +256,9 @@ function ResearchGroup({ root, idx }: { root: ResearchEntry; idx: number }) {
         whileInView={{ opacity: 1 }}
         viewport={{ once: true, margin: "-60px" }}
         transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+        className="h-full"
       >
-        <ResearchCard entry={root} />
+        <ResearchCard entry={root} compact={compact} />
       </motion.section>
     )
   }
@@ -260,6 +280,10 @@ function ResearchGroup({ root, idx }: { root: ResearchEntry; idx: number }) {
 
 export default function ResearchHub() {
   const roots = getResearchRoots()
+  const groups = GROUPS.map((g) => ({
+    label: g.label,
+    entries: roots.filter((r) => g.statuses.includes(r.status)),
+  })).filter((g) => g.entries.length > 0)
 
   return (
     <div className="min-h-screen bg-background text-foreground">
@@ -299,12 +323,29 @@ export default function ResearchHub() {
         </div>
       </div>
 
-      {/* ─── Lineage ─── */}
+      {/* ─── Papers, grouped by status ─── */}
       <div className="py-16 sm:py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-3xl space-y-8">
-            {roots.map((root, i) => (
-              <ResearchGroup key={root.id} root={root} idx={i} />
+          <div className="max-w-5xl space-y-12">
+            {groups.map((group) => (
+              <section key={group.label} aria-labelledby={`group-${group.label}`}>
+                <h2
+                  id={`group-${group.label}`}
+                  className="mb-4 font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground"
+                >
+                  {group.label}
+                </h2>
+                <div className={group.entries.length > 1 ? "grid gap-6 lg:grid-cols-2" : undefined}>
+                  {group.entries.map((root) => (
+                    <ResearchGroup
+                      key={root.id}
+                      root={root}
+                      idx={roots.indexOf(root)}
+                      compact={group.entries.length > 1}
+                    />
+                  ))}
+                </div>
+              </section>
             ))}
           </div>
         </div>

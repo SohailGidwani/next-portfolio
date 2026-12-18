@@ -21,6 +21,7 @@ type NavItem = { label: string; id: string; href?: string }
 const navItems: NavItem[] = [
   { label: "Experience", id: "experience" },
   { label: "Projects", id: "projects" },
+  { label: "Research", id: "research" },
   { label: "Education", id: "education" },
   { label: "About", id: "about" },
   { label: "Contact", id: "contact" },
@@ -188,7 +189,7 @@ export default function Navbar() {
           <div aria-hidden className="mx-auto mb-2 h-1 w-9 rounded-[2px] bg-border" />
           <DialogTitle className="sr-only">Portfolio navigation</DialogTitle>
           <DialogDescription className="sr-only">
-            Navigate to experience, projects, education, about, contact, or the resume.
+            Navigate to experience, projects, research, education, about, contact, or the resume.
           </DialogDescription>
           <nav className="flex flex-col gap-1" aria-label="Mobile navigation">
             {navItems.map((item, index) =>

@@ -167,6 +167,15 @@ export default function CommandPalette() {
         category: "navigation",
       },
       {
+        id: "research",
+        label: "Research",
+        description: "Papers, published and in review",
+        icon: <FlaskConical className="h-4 w-4" />,
+        action: () => scrollToSection("research"),
+        keywords: ["papers", "publications", "keck", "usc"],
+        category: "navigation",
+      },
+      {
         id: "triumphs",
         label: "Triumphs",
         description: "Achievements",
@@ -533,6 +542,30 @@ export default function CommandPalette() {
           "medgemma",
           "faiss",
         ],
+        category: "research",
+      },
+      {
+        id: "research-variational-jepa",
+        label: "Variational JEPA",
+        description: "Submitted paper · IEEE ISBI 2027",
+        route: "/research/variational-jepa",
+        icon: <FlaskConical className="h-4 w-4" />,
+        action: () => {
+          window.location.href = "/research/variational-jepa"
+        },
+        keywords: ["research", "paper", "jepa", "isbi", "self-supervised", "vit", "mri", "dementia", "alzheimers", "keck", "usc"],
+        category: "research",
+      },
+      {
+        id: "research-confidence-cones",
+        label: "Confidence Cones",
+        description: "Submitted paper · Frontiers in Applied Mathematics and Statistics",
+        route: "/research/confidence-cones",
+        icon: <FlaskConical className="h-4 w-4" />,
+        action: () => {
+          window.location.href = "/research/confidence-cones"
+        },
+        keywords: ["research", "paper", "scaling laws", "uncertainty", "confidence", "frontiers", "mri", "alzheimers", "keck", "usc"],
         category: "research",
       },
       // Actions

@@ -77,3 +77,24 @@ export const MODEL_NAMES: Record<Model | "untrained", string> = {
   vox: "Variational, rebuilds voxels",
   untrained: "Untrained",
 }
+
+/**
+ * Table 1 of the manuscript: T1 scans per cohort. Diagnosis counts do not add
+ * up to the scan count for ADNI (37 scans with no diagnosis) or OASIS-3 (9),
+ * as the paper's footnote says.
+ */
+export const COHORTS = [
+  { name: "ADNI", place: "USA", scans: 9372, cn: 3202, mci: 4246, dementia: 1887, age: 74.9 },
+  { name: "NACC", place: "USA", scans: 4411, cn: 2318, mci: 732, dementia: 1361, age: 71.4 },
+  { name: "OASIS-3", place: "USA", scans: 1940, cn: 1528, mci: 43, dementia: 360, age: 70.7 },
+  { name: "NIMHANS", place: "India", scans: 301, cn: 123, mci: 88, dementia: 90, age: 67.2 },
+] as const
+
+export const UNDIAGNOSED = { ADNI: 37, "OASIS-3": 9 } as const
+
+/** Section II.A: subjects, and the pre-training split in scans. */
+export const SUBJECTS = 7513
+export const SPLIT = { train: 11116, validation: 2471, test: 2437 } as const
+
+/** Section II.C: downstream test-set sizes, in scans. */
+export const TEST_SETS = { staging: 4689, binary: 3257, age: 4831 } as const

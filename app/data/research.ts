@@ -34,6 +34,8 @@ export interface ResearchEntry {
   title: string
   /** One or two sentences for the card. */
   summary: string
+  /** The finding in one plain sentence, for the home page's Research cards. */
+  headline: string
   status: ResearchStatus
   /** Display year or range, e.g. "2026". */
   year: string
@@ -78,6 +80,8 @@ export const research: ResearchEntry[] = [
     shortTitle: "MEMOIR-VLM",
     title:
       "A multimodal vision-language model for Alzheimer's disease classification and question answering",
+    headline:
+      "Diagnoses Alzheimer's from whatever data a patient has, even with a scan missing, and explains each call with similar past cases.",
     summary:
       "A missing-modality-aware encoder over T1 MRI, DTI FA maps, and clinical scores that diagnoses from any available subset, with a retrieval-augmented language layer that surfaces comparable cases. Validated zero-shot on OASIS-3.",
     // Published 1 October 2026, Front. Comput. Neurosci. 20:1902258.
@@ -105,6 +109,8 @@ export const research: ResearchEntry[] = [
     // stronger" at 25% (27 of the 48 intervals excluded zero), not "beats".
     // The earlier "82 pre-training runs" and the anatomical-order follow-up
     // are not in the paper and stay off the site.
+    headline:
+      "With a quarter of the data, the variational models led in 45 of 48 estimates. With all of it, the standard model pulled ahead.",
     summary:
       "Second-author paper with USC and NIMHANS. A 3D Vision Transformer pre-trained on unlabeled brain MRI with a variational JEPA objective, against a matched deterministic Neuro-JEPA. With 25% of the data the variational models were generally stronger; with all of it the deterministic model led on three of four tasks.",
     status: "in-review",
@@ -118,6 +124,31 @@ export const research: ResearchEntry[] = [
       { value: "16,024", label: "T1 MRI scans" },
       { value: "4", label: "Cohorts" },
       { value: "45 / 48", label: "Low-data estimates in favor" },
+    ],
+  },
+  {
+    id: "confidence-cones",
+    kind: "paper",
+    parentId: null,
+    shortTitle: "Confidence Cones",
+    title: "How Much Does AI Model Performance Vary with Training Sample Size? A Study of Diagnostic Classifiers, Data Scaling Laws, and Confidence Cones",
+    // Submitted to Frontiers in Applied Mathematics and Statistics (manuscript
+    // 2054250, received 5 Nov 2026), Sohail second author. Paper numbers only:
+    // the earlier "1,225 GPU training runs" and the "Malliavin" label are not
+    // in the paper (Malliavin calculus is only background there).
+    headline:
+      "Retraining the encoder from scratch made the uncertainty band 7.1 to 14.4 times wider than keeping it frozen.",
+    summary:
+      "Second-author paper. For Alzheimer's classifiers on brain MRI, the uncertainty band around accuracy-versus-training-size was 7 to 14 times wider when the encoder was retrained from scratch than when it was frozen. Pretrained starting weights avoided most of that.",
+    status: "in-review",
+    year: "2026",
+    venue: "Frontiers in Applied Mathematics and Statistics",
+    tags: ["Scaling laws", "Uncertainty", "Spectral analysis", "Brain MRI", "ADNI"],
+    href: "/research/confidence-cones",
+    metrics: [
+      { value: "7.1–14.4×", label: "Wider from scratch" },
+      { value: "750", label: "Encoder retrainings" },
+      { value: "23", label: "Encoders" },
     ],
   },
 ]

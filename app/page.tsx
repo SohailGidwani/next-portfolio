@@ -5,9 +5,7 @@ import Experience from './components/Experience'
 import Education from './components/Education'
 import Skills from './components/Skills'
 import Projects from './components/Projects'
-// Research spotlight is parked for now — MEMOIR-VLM is already linked from the
-// Keck experience card. Re-enable here (between About and Triumphs) if needed.
-// import ResearchSpotlight from './components/ResearchSpotlight'
+import ResearchSection from './components/ResearchSection'
 import Triumphs from './components/Triumphs'
 import Contact from './components/Contact'
 import ProjectStructuredData from './components/ProjectStructuredData'
@@ -29,10 +27,10 @@ export default function Portfolio() {
             <Hero />
             <Experience />
             <Projects />
+            <ResearchSection />
             <Education />
             <Skills />
             <About />
-            {/* <ResearchSpotlight /> */}
             <Triumphs />
             <Contact />
           </main>

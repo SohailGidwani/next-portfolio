@@ -4,22 +4,27 @@ import BreadcrumbStructuredData from "@/app/components/BreadcrumbStructuredData"
 import SectionTOC from "@/app/components/SectionTOC"
 import MobileChapterNav from "@/app/components/MobileChapterNav"
 import PageNav from "@/app/components/PageNav"
-import ProjectSectionLabel from "@/app/projects/components/ProjectSectionLabel"
-import JepaPatches from "@/app/research/components/JepaPatches"
+import MobileSection from "@/app/components/MobileSection"
+import DiagramLightbox from "@/app/components/DiagramLightbox"
+import DataTable from "@/app/research/components/DataTable"
 import CrossoverChart from "./components/CrossoverChart"
+import MethodDiagram from "./components/MethodDiagram"
+import JepaLearns from "./components/JepaLearns"
+import { COHORTS, SPLIT, SUBJECTS, TEST_SETS, UNDIAGNOSED } from "./data"
 import { ORCID_URL } from "@/app/data/profiles"
 
 // Submitted to IEEE ISBI 2027 and under review, so there is no PDF, citation
 // or ScholarlyArticle data here yet: add them once the paper is accepted.
-// Every number and claim comes from the submitted manuscript, and the page
-// keeps to the 450 to 700 word budget the user set for detail pages.
+// Every number and claim comes from the submitted manuscript. Research pages
+// use the MEMOIR page's chapter layout and stay under about 900 words.
 const tocItems = [
   { id: "section-01", n: "01", label: "The question" },
-  { id: "section-02", n: "02", label: "The crossover" },
-  { id: "section-03", n: "03", label: "What else we found" },
-  { id: "section-04", n: "04", label: "How we checked" },
-  { id: "section-05", n: "05", label: "Limits" },
-  { id: "section-06", n: "06", label: "My part" },
+  { id: "section-02", n: "02", label: "Data and method" },
+  { id: "section-03", n: "03", label: "The crossover" },
+  { id: "section-04", n: "04", label: "What else we found" },
+  { id: "section-05", n: "05", label: "How we checked" },
+  { id: "section-06", n: "06", label: "Limits" },
+  { id: "section-07", n: "07", label: "My part" },
 ]
 
 const found = [
@@ -40,9 +45,35 @@ const found = [
 
 const checks = [
   "The standard model was trained alongside, not downloaded, so only the objective differed.",
-  "Every encoder was compared with an untrained copy of itself.",
-  "Intervals resample patients, not scans, and every result was repeated across seeds, subject draws and splits.",
+  "Intervals come from 2,000 bootstrap draws over people, not scans, so one person's scans always stay together.",
+  "Every comparison was repeated with a second pre-training seed, more subject draws and a new evaluation split.",
 ]
+
+function Bullets({ items, muted }: { items: readonly (string | { lead: string; rest: string })[]; muted?: boolean }) {
+  return (
+    <ul className="space-y-3">
+      {items.map((item) => (
+        <li
+          key={typeof item === "string" ? item : item.lead}
+          className="flex items-start gap-3 text-base leading-relaxed text-muted-foreground"
+        >
+          <span className={`mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[1px] ${muted ? "bg-border" : "bg-accent"}`} />
+          {typeof item === "string" ? (
+            item
+          ) : (
+            <span>
+              <span className="text-foreground">{item.lead}</span>
+              {item.rest}
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  )
+}
+
+const fmt = (n: number) => n.toLocaleString("en-US")
+const totalScans = COHORTS.reduce((sum, c) => sum + c.scans, 0)
 
 const limits = [
   "One architecture and one kind of MRI.",
@@ -137,83 +168,115 @@ export default function VariationalJepaPage() {
         {/* Content */}
         <div className="py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl space-y-16">
-              <section>
-                <ProjectSectionLabel n="01" label="The question" id="section-01" />
+            <div className="max-w-3xl space-y-20">
+              <MobileSection n="01" label="The question" id="section-01" alwaysOpen>
                 <p className="mb-6 text-base leading-relaxed text-muted-foreground">
                   A JEPA learns from unlabeled scans by hiding part of an image and predicting what it looks like in
                   embedding space, not pixel by pixel. The risk is collapse: the model can cut its loss by making every
                   scan look alike. A variational JEPA adds a KL term that guards against that. We asked when it
                   actually helps.
                 </p>
-                <figure className="rounded border border-border bg-card/40 p-4 sm:p-5">
-                  <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                    <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">How a JEPA learns</p>
-                    <p className="font-mono text-xs tracking-[0.1em] text-muted-foreground">Schematic</p>
-                  </div>
-                  <div className="mt-4 flex justify-center rounded border border-border bg-background px-4 py-5">
-                    <JepaPatches replay={0} />
-                  </div>
-                </figure>
-              </section>
+                <JepaLearns />
+              </MobileSection>
 
-              <section>
-                <ProjectSectionLabel n="02" label="The crossover" id="section-02" />
+              <MobileSection
+                n="02"
+                label="Data and method"
+                id="section-02"
+                summary="16,024 brain scans from four cohorts, and three models that differ only in how they are trained."
+                lead={
+                  <p className="mb-6 text-base leading-relaxed text-muted-foreground">
+                    We used {totalScans.toLocaleString("en-US")} T1-weighted brain scans from{" "}
+                    {SUBJECTS.toLocaleString("en-US")} people in four cohorts, three in the USA and one in India. Every
+                    scan went through the same preprocessing. Pre-training used {SPLIT.train.toLocaleString("en-US")}{" "}
+                    of them, with {SPLIT.validation.toLocaleString("en-US")} for validation and{" "}
+                    {SPLIT.test.toLocaleString("en-US")} held out.
+                  </p>
+                }
+                figure={
+                  <DiagramLightbox title="How the three models were compared">
+                    <MethodDiagram />
+                  </DiagramLightbox>
+                }
+              >
+                <div className="mt-6 space-y-6">
+                  <DataTable
+                    label="Scans by cohort · Table 1"
+                    columns={[
+                      { label: "Cohort" },
+                      { label: "Scans", numeric: true },
+                      { label: "CN", numeric: true },
+                      { label: "MCI", numeric: true },
+                      { label: "Dementia", numeric: true },
+                      { label: "Mean age", numeric: true, wide: true },
+                    ]}
+                    rows={COHORTS.map((c) => [
+                      <>
+                        {c.name} <span className="text-muted-foreground">· {c.place}</span>
+                      </>,
+                      fmt(c.scans),
+                      fmt(c.cn),
+                      fmt(c.mci),
+                      fmt(c.dementia),
+                      c.age.toFixed(1),
+                    ])}
+                    total={["Total", fmt(totalScans), "", "", "", ""]}
+                    note={`Diagnosis counts leave out ${UNDIAGNOSED.ADNI} ADNI and ${UNDIAGNOSED["OASIS-3"]} OASIS-3 scans with no recorded diagnosis.`}
+                  />
+                  <p className="text-base leading-relaxed text-muted-foreground">
+                    Each trained encoder was then frozen and scored with a simple logistic or ridge probe, next to an
+                    untrained copy of the same network. The test sets held {fmt(TEST_SETS.staging)} scans for staging,{" "}
+                    {fmt(TEST_SETS.binary)} for CN vs dementia and {fmt(TEST_SETS.age)} for brain age.
+                  </p>
+                </div>
+              </MobileSection>
+
+              {/* Always open: this is the result the page exists for. */}
+              <MobileSection n="03" label="The crossover" id="section-03" alwaysOpen>
                 <p className="mb-6 text-base leading-relaxed text-muted-foreground">
-                  We trained all three models from scratch on the same scans, with the same network and budget, then
-                  tested their frozen features. More data helped the standard model far more than the variational
-                  ones.
+                  More data helped the standard model far more than the variational ones. Pick a task and a
+                  pre-training run to see each model at 25% and 100% of the data.
                 </p>
                 <CrossoverChart />
-              </section>
+                <div className="mt-6 rounded border border-accent/30 bg-accent/5 p-5">
+                  <p className="font-mono text-xs uppercase tracking-[0.22em] text-accent">Takeaway</p>
+                  <p className="mt-2 text-sm leading-relaxed text-foreground">
+                    The variational objective is worth it when unlabeled scans are scarce and the features stay
+                    frozen. With more data, the standard objective wins. The crossover moved between tasks and runs, so treat it as a
+                    data regime, not a fixed number of scans.
+                  </p>
+                </div>
+              </MobileSection>
 
-              <section>
-                <ProjectSectionLabel n="03" label="What else we found" id="section-03" />
-                <ul className="space-y-3">
-                  {found.map((item) => (
-                    <li key={item.lead} className="flex items-start gap-3 text-base leading-relaxed text-muted-foreground">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-accent" />
-                      <span>
-                        <span className="text-foreground">{item.lead}</span>
-                        {item.rest}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <MobileSection
+                n="04"
+                label="What else we found"
+                id="section-04"
+                summary="Embeddings beat voxels, the KL term helped staging only, and fine-tuning closed the gap."
+              >
+                <Bullets items={found} />
+              </MobileSection>
 
-              <section>
-                <ProjectSectionLabel n="04" label="How we checked" id="section-04" />
-                <ul className="space-y-3">
-                  {checks.map((line) => (
-                    <li key={line} className="flex items-start gap-3 text-base leading-relaxed text-muted-foreground">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-accent" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <MobileSection
+                n="05"
+                label="How we checked"
+                id="section-05"
+                summary="A baseline trained side by side, intervals over people, and every result repeated."
+              >
+                <Bullets items={checks} />
+              </MobileSection>
 
-              <section>
-                <ProjectSectionLabel n="05" label="Limits" id="section-05" />
-                <ul className="space-y-3">
-                  {limits.map((line) => (
-                    <li key={line} className="flex items-start gap-3 text-base leading-relaxed text-muted-foreground">
-                      <span className="mt-2.5 h-1.5 w-1.5 shrink-0 rounded-[1px] bg-border" />
-                      {line}
-                    </li>
-                  ))}
-                </ul>
-              </section>
+              <MobileSection n="06" label="Limits" id="section-06" alwaysOpen>
+                <Bullets items={limits} muted />
+              </MobileSection>
 
-              <section>
-                <ProjectSectionLabel n="06" label="My part" id="section-06" />
+              <MobileSection n="07" label="My part" id="section-07" alwaysOpen>
                 <p className="text-base leading-relaxed text-muted-foreground">
                   I built the self-supervised 3D Vision Transformer pipeline in PyTorch and ran the pre-training
                   experiments. Tamoghna Chattopadhyay led the paper, in Paul Thompson&apos;s lab at USC, with
                   collaborators at NIMHANS.
                 </p>
-              </section>
+              </MobileSection>
 
               <section className="rounded border border-border bg-card/40 p-6 sm:p-8">
                 <dl className="grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-3">
