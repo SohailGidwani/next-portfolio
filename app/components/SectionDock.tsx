@@ -49,6 +49,7 @@ export default function SectionDock() {
     if (!fly || !slot || !label || !target || !header) return
     const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     const copy = fly.firstElementChild as HTMLElement
+    const wide = window.matchMedia("(min-width: 1200px)")
 
     type Mark = { el: HTMLElement; label: string; flies: boolean }
     const marks: Mark[] = [
@@ -103,6 +104,9 @@ export default function SectionDock() {
       const now = performance.now()
       let gliding = false
       const progress = marks.map((m, i) => {
+        // On a wide screen this section shares its row with the one before,
+        // which gives the row its name. Its own title stays where it is.
+        if (wide.matches && m.el.closest("[data-beside]")) return 0
         const top = m.el.getBoundingClientRect().top
         if (!m.flies) return top <= arrive ? 1 : 0
         const { value, settled } = chases[i].step(clamp01((bar + RUN_UP - top) / RUN_UP), now)

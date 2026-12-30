@@ -69,13 +69,23 @@ const ledgerWins: Win[] = [
 
 export default function Triumphs() {
   const [selected, setSelected] = useState<Win | null>(null)
+  // The certificate shown beside the list on wide screens.
+  const [pointed, setPointed] = useState<Win>(featuredWin)
   // Drag only where the dialog is a bottom sheet: above sm it is centred by a
   // transform that a drag write would clobber.
   const isPhone = useMediaQuery("(max-width: 639px)")
   const { sheetRef, sheetHandlers } = useSheetDrag(() => setSelected(null), isPhone)
 
+  // Wide screens already show the certificate beside the list, so there a
+  // click just picks it; everywhere else it opens.
+  const beside = useMediaQuery("(min-width: 1200px)")
+
   const openModal = (win: Win) => {
     triggerHaptic()
+    if (beside) {
+      setPointed(win)
+      return
+    }
     setSelected(win)
   }
 
@@ -84,15 +94,20 @@ export default function Triumphs() {
       <div className="container mx-auto px-4">
         <SectionHeading>Wins</SectionHeading>
 
+        <div className="wide:mt-10 wide:grid wide:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] wide:gap-10">
+        <div className="min-w-0">
         {/* Featured win */}
         <motion.button
           type="button"
           onClick={() => openModal(featuredWin)}
+          onPointerEnter={() => setPointed(featuredWin)}
+          onFocus={() => setPointed(featuredWin)}
+          aria-pressed={beside ? pointed === featuredWin : undefined}
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           transition={{ duration: 0.4 }}
           viewport={{ once: true }}
-          className="group mt-10 w-full rounded border border-border border-l-2 border-l-accent bg-card/80 p-6 text-left transition active:scale-[0.99] hover:border-b-accent/50 hover:border-r-accent/50 hover:border-t-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:p-8"
+          className="group mt-10 w-full wide:mt-0 rounded border border-border border-l-2 border-l-accent bg-card/80 p-6 text-left transition active:scale-[0.99] hover:border-b-accent/50 hover:border-r-accent/50 hover:border-t-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background sm:p-8"
         >
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-accent">
             Featured · {featuredWin.tag}
@@ -106,7 +121,7 @@ export default function Triumphs() {
             {featuredWin.issuer} · <span className="whitespace-nowrap">{featuredWin.date}</span>
           </p>
           <p className="mt-4 max-w-2xl text-sm text-muted-foreground">{featuredWin.description}</p>
-          <span className="link-action mt-5 group-hover:underline">
+          <span className="link-action mt-5 group-hover:underline wide:hidden">
             View certificate
             <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
           </span>
@@ -119,11 +134,14 @@ export default function Triumphs() {
               key={win.title}
               type="button"
               onClick={() => openModal(win)}
+              onPointerEnter={() => setPointed(win)}
+              onFocus={() => setPointed(win)}
+              aria-pressed={beside ? pointed === win : undefined}
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.35, delay: index * 0.06 }}
               viewport={{ once: true }}
-              className="group grid w-full grid-cols-1 gap-1.5 border-b border-border px-1 py-4 text-left transition active:scale-[0.99] hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:grid-cols-[56px_1fr_auto] sm:items-center sm:gap-6 sm:py-5"
+              className="group grid w-full grid-cols-1 gap-1.5 border-b border-border px-1 py-4 text-left transition wide:grid-cols-[56px_1fr] wide:px-4 wide:aria-pressed:bg-card active:scale-[0.99] hover:bg-card/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:grid-cols-[56px_1fr_auto] sm:items-center sm:gap-6 sm:py-5"
             >
               <span className="font-mono text-[11px] tracking-[0.2em] text-accent">{win.year}</span>
               <span className="min-w-0">
@@ -138,12 +156,38 @@ export default function Triumphs() {
                   </span>
                 </span>
               </span>
-              <span className="link-action group-hover:underline">
+              <span className="link-action group-hover:underline wide:hidden">
                 Certificate
                 <ArrowUpRight className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
               </span>
             </motion.button>
           ))}
+        </div>
+        </div>
+
+        {/* The one being pointed at. */}
+        <div className="relative hidden min-h-0 overflow-hidden rounded border border-border bg-card/40 wide:block">
+          {[featuredWin, ...ledgerWins].map((win) => (
+            <Image
+              key={win.title}
+              src={win.image}
+              alt={pointed === win ? `${win.title}, ${win.issuer}` : ""}
+              fill
+              placeholder="blur"
+              sizes="(min-width: 1200px) 45vw, 1px"
+              className={`object-contain p-6 transition-[opacity,transform] duration-300 ease-[var(--ease-arrive)] ${
+                pointed === win ? "opacity-100" : "scale-[0.985] opacity-0"
+              }`}
+            />
+          ))}
+          <span
+            aria-hidden
+            key={pointed.title}
+            className="win-stamp absolute bottom-8 right-8 rounded-[3px] border-2 border-accent bg-background/90 px-3 py-1.5 font-mono text-xs font-semibold uppercase tracking-[0.16em] text-accent"
+          >
+            {pointed.tag} · {pointed.year}
+          </span>
+        </div>
         </div>
       </div>
 

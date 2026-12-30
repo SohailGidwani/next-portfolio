@@ -59,7 +59,7 @@ export default function Education() {
         {/* The same cards as the roles in Experience, side by side, so the
             section reads in the page's own language rather than as a ruled
             ledger. They open nothing, so they carry no hover state. */}
-        <div className="mt-12 grid gap-4 md:grid-cols-2">
+        <div className="mt-12 grid gap-4 md:grid-cols-2 wide:mt-10 wide:grid-cols-1">
           {education.map((item) => (
             <article key={item.degree} data-icons className="flex h-full flex-col rounded border border-border bg-card/80 p-5 sm:p-6">
               <div className="flex items-center gap-3">

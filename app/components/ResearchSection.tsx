@@ -9,6 +9,7 @@ import CardDeck from "./CardDeck"
 import InteractiveCard from "./ui/InteractiveCard"
 import { triggerHaptic } from "./ui/haptics"
 import { CARD_VISUALS } from "@/app/research/components/cardVisuals"
+import { cardSpan, SPAN_CLASS } from "@/app/utils/cardSpan"
 import { getResearchRoots, STATUS_META, type ResearchEntry, type ResearchStatus } from "@/app/data/research"
 
 // Settled work first, so the published paper leads.
@@ -20,9 +21,13 @@ const ORDER: ResearchStatus[] = ["published", "accepted", "in-review", "in-progr
 // legend goes under the drawing below that and beside it from there.
 // Bands sharing a row keep one fixed height so the titles line up.
 const STACK = "[&>div]:flex-col [&>div]:items-center [&>div]:gap-3"
-const ROW = "lg:[&>div]:flex-row lg:[&>div]:gap-5"
+// Three to a row, the bands are narrow again from 1200px until 1360px.
+const ROW =
+  "lg:[&>div]:flex-row lg:[&>div]:gap-5 wide:[&>div]:flex-col wide:[&>div]:gap-3 min-[1360px]:[&>div]:flex-row min-[1360px]:[&>div]:gap-5"
+// The home page shows this many; the rest are on /research.
+const SHOWN = 6
 
-function ResearchCard({ entry, primary, index }: { entry: ResearchEntry; primary: boolean; index: number }) {
+function ResearchCard({ entry, primary, index, span }: { entry: ResearchEntry; primary: boolean; index: number; span: string }) {
   const Visual = CARD_VISUALS[entry.id]
   const [replay, setReplay] = useState(0)
   const status = STATUS_META[entry.status]
@@ -34,7 +39,7 @@ function ResearchCard({ entry, primary, index }: { entry: ResearchEntry; primary
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.4, delay: index * 0.08 }}
       viewport={{ once: true }}
-      className={primary ? "sm:col-span-2" : undefined}
+      className={`${primary ? "sm:col-span-2" : ""} ${span}`}
       onPointerEnter={(e) => {
         if (e.pointerType === "mouse") setReplay((n) => n + 1)
       }}
@@ -42,20 +47,20 @@ function ResearchCard({ entry, primary, index }: { entry: ResearchEntry; primary
       <InteractiveCard
         pressable
         className={`group flex h-full cursor-pointer flex-col rounded border border-foreground/10 bg-card2 shadow-card transition-[border-color,box-shadow] duration-300 hover:border-accent/40 hover:shadow-card-hover ${
-          primary ? "p-6" : "p-5"
+          primary ? "p-6 wide:p-5" : "p-5"
         }`}
       >
         <Link href={href} className="absolute inset-0 z-0 rounded" aria-label={`${entry.shortTitle}: read the paper's page`}>
           <span className="sr-only">Read about {entry.shortTitle}</span>
         </Link>
 
-        <div className={primary ? "flex flex-col sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10" : "flex flex-col"}>
+        <div className={primary ? "flex flex-col sm:grid sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center sm:gap-10 wide:flex wide:items-stretch wide:gap-0" : "flex flex-col"}>
           {Visual ? (
             // pointer-events-none so the drawing is part of the card's click
             // target rather than swallowing it.
             <div
               className={`pointer-events-none order-first mb-5 flex min-h-52 items-center justify-center rounded border border-border bg-background px-4 py-5 ${STACK} ${ROW} ${
-                primary ? "sm:order-last sm:mb-0 sm:px-8 lg:h-52 lg:py-0" : "sm:h-52 sm:py-0"
+                primary ? "sm:order-last sm:mb-0 sm:px-8 lg:h-52 lg:py-0 wide:order-first wide:mb-5 wide:h-72 wide:px-4 min-[1360px]:h-52" : "sm:h-52 sm:py-0 wide:h-72 min-[1360px]:h-52"
               }`}
             >
               <Visual replay={replay} />
@@ -74,12 +79,12 @@ function ResearchCard({ entry, primary, index }: { entry: ResearchEntry; primary
                 {status.label}
               </span>
             </div>
-            <h3 className={`mt-3 font-display text-foreground ${primary ? "text-2xl" : "text-xl"}`}>{entry.shortTitle}</h3>
+            <h3 className={`mt-3 font-display text-foreground ${primary ? "text-2xl wide:text-xl" : "text-xl"}`}>{entry.shortTitle}</h3>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{entry.headline}</p>
             {/* Not on phones: three stacked numbers would stretch every card
                 in the deck to match this one. */}
             {primary && entry.metrics ? (
-              <div className="mt-5 hidden flex-wrap gap-x-6 gap-y-3 sm:flex">
+              <div className="mt-5 hidden flex-wrap gap-x-6 gap-y-3 sm:flex wide:hidden">
                 {entry.metrics.map((m) => (
                   <div key={m.label} className="border-l-2 border-accent/40 pl-3">
                     <p className="font-mono text-lg font-medium leading-none text-foreground">{m.value}</p>
@@ -113,6 +118,7 @@ export default function ResearchSection() {
   const papers = getResearchRoots()
     .slice()
     .sort((a, b) => ORDER.indexOf(a.status) - ORDER.indexOf(b.status))
+    .slice(0, SHOWN)
 
   return (
     <section id="research" className="section-y">
@@ -125,9 +131,9 @@ export default function ResearchSection() {
           </Link>
         </div>
         <div className="mt-10">
-          <CardDeck label="Research" className="sm:grid sm:grid-cols-2 sm:gap-6">
+          <CardDeck label="Research" className="sm:grid sm:grid-cols-2 sm:gap-6 wide:grid-cols-12 wide:gap-4">
             {papers.map((entry, i) => (
-              <ResearchCard key={entry.id} entry={entry} primary={i === 0} index={i} />
+              <ResearchCard key={entry.id} entry={entry} primary={i === 0} index={i} span={SPAN_CLASS[cardSpan(i, papers.length)]} />
             ))}
           </CardDeck>
         </div>

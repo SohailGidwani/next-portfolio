@@ -441,7 +441,7 @@ export default function ProjectGlyph({ id, className = "" }: { id: string; class
       data-live={live}
       className={`glyph-frame rounded border border-border bg-background px-4 py-3 ${className}`}
     >
-      <svg viewBox="0 0 320 72" role="img" aria-label={entry.label} className="w-full">
+      <svg viewBox="0 0 320 72" role="img" aria-label={entry.label} className="mx-auto w-full wide:max-w-[460px]">
         <defs>
           <marker
             id="glyph-tip"

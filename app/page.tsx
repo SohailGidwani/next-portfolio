@@ -28,8 +28,10 @@ export default function Portfolio() {
             <Experience />
             <Projects />
             <ResearchSection />
-            <Education />
-            <Skills />
+            <div data-pair>
+              <Education />
+              <Skills />
+            </div>
             <About />
             <Triumphs />
             <Contact />

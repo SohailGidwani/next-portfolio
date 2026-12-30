@@ -95,12 +95,14 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, y: reduced ? { duration: 0 } : { duration: 0.5 } }}
           viewport={{ once: true }}
-          className="space-y-8 md:space-y-10"
+          // Wide screens: the heading keeps its size on the left and the ways to
+          // reach me become a ruled list on the right.
+          className="space-y-8 md:space-y-10 wide:grid wide:grid-cols-[minmax(0,1fr)_minmax(340px,440px)] wide:gap-x-16 wide:gap-y-8 wide:space-y-0"
         >
           <div className="w-full min-w-0 [container-type:inline-size]">
             {/* Closed by a square torn from the logo's own as the section
                 arrives (see ContactHeading). */}
-            <ContactHeading className="font-display text-[clamp(2.25rem,14.7cqi,10rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] text-pretty" />
+            <ContactHeading className="font-display text-[clamp(2.25rem,14.7cqi,10rem)] wide:text-[clamp(6rem,17cqi,9.25rem)] font-extrabold uppercase leading-[0.95] tracking-[-0.03em] text-pretty" />
           </div>
 
           <p className="max-w-2xl text-base leading-relaxed text-muted-foreground md:text-lg">
@@ -112,7 +114,7 @@ export default function Contact() {
               column (at equal widths the address filled its column and pushed
               its copy button onto a new line), code and social sit beside them
               on the first row, research profiles on the second. */}
-          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))] lg:gap-x-12 lg:gap-y-10">
+          <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.4fr)_repeat(2,minmax(0,1fr))] lg:gap-x-12 lg:gap-y-10 wide:col-start-2 wide:row-span-2 wide:row-start-1 wide:grid-cols-1 wide:gap-0 wide:self-center wide:border-t wide:border-border">
             {contactRows.map((item, index) => (
               <motion.div
                 key={item.label}
@@ -124,7 +126,7 @@ export default function Contact() {
                   y: reduced ? { duration: 0 } : { duration: 0.4, delay: 0.08 + index * 0.05 },
                 }}
                 viewport={{ once: true }}
-                className="min-w-0 space-y-2"
+                className="min-w-0 space-y-2 wide:flex wide:items-center wide:justify-between wide:gap-6 wide:space-y-0 wide:border-b wide:border-border wide:py-3.5"
               >
                 <p className="font-mono text-xs font-medium uppercase tracking-[0.22em] text-muted-foreground">
                   {item.label}

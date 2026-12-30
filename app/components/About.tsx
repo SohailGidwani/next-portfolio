@@ -7,10 +7,10 @@ export default function About() {
   return (
     <section id="about" className="section-y">
       <div className="container mx-auto px-4">
-        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] lg:items-start lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(280px,380px)]">
-          <div className="max-w-3xl space-y-6">
+        <div className="grid min-w-0 gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] lg:items-start lg:gap-14 xl:grid-cols-[minmax(0,1fr)_minmax(280px,380px)] wide:grid-cols-[minmax(0,1fr)_320px] wide:items-center wide:gap-16">
+          <div className="max-w-3xl space-y-6 wide:max-w-none">
             <SectionHeading>About</SectionHeading>
-            <div className="space-y-4 text-base leading-relaxed text-muted-foreground">
+            <div className="space-y-4 wide:grid wide:grid-cols-2 wide:gap-10 wide:space-y-0 text-base leading-relaxed text-muted-foreground">
               <p>
                 I&apos;m an <strong className="font-semibold text-foreground">AI/ML engineer</strong> who likes owning the whole path from an uncertain idea to a system people can inspect and use. My work spans agentic tooling, multimodal research, retrieval systems, and the product surfaces around them.
               </p>

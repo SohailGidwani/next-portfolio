@@ -1,0 +1,29 @@
+/* The home page on laptops and monitors: a wider frame, with the type left at
+   its normal size. The width goes into columns, not into bigger things.
+   Below 1200px none of this applies. The hero keeps its own measure. */
+
+@media (min-width: 1200px) {
+  [data-frame] .container,
+  [data-pair] {
+    max-width: min(92vw, 1520px);
+    padding-inline: 1rem;
+  }
+
+  [data-frame] #hero .container {
+    max-width: 1080px;
+    padding-inline: 36px;
+  }
+
+  /* Two short sections sharing one row; the pair is the frame. */
+  [data-pair] {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: clamp(40px, 4vw, 72px);
+    margin-inline: auto;
+  }
+
+  [data-pair] > section > .container {
+    max-width: none;
+    padding-inline: 0;
+  }
+}

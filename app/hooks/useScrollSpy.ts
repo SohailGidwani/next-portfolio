@@ -14,6 +14,8 @@ export function useScrollSpy(
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
+          // Two sections in one row share the first one's place in the menu.
+          if (entry.target.hasAttribute("data-beside") && window.matchMedia("(min-width: 1200px)").matches) continue
           if (entry.isIntersecting) {
             if (pending) clearTimeout(pending)
             const id = entry.target.id

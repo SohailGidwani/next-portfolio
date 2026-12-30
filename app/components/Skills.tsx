@@ -199,7 +199,7 @@ export default function Skills() {
   }
 
   return (
-    <section id="skills" className="section-y">
+    <section id="skills" data-beside className="section-y">
       <div className="container mx-auto px-4">
         <SectionHeading>Skills</SectionHeading>
 
@@ -247,7 +247,7 @@ export default function Skills() {
 
         {/* Active playbook — cards keyed by tool so shared tools morph between playbooks */}
         <div id={`playbook-panel-${active.id}`} role="tabpanel" className="mt-8">
-          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-4 wide:grid-cols-2">
             <AnimatePresence initial={false} mode="popLayout">
                 {active.steps.map((step, i) => {
                   const places = SKILL_EVIDENCE[step.tool]

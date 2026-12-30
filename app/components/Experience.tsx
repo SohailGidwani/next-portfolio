@@ -158,7 +158,7 @@ export default function Experience() {
       <div className="container mx-auto px-4">
         <SectionHeading>Experience</SectionHeading>
 
-        <div className="mt-10 space-y-6">
+        <div className="mt-10 space-y-6 wide:grid wide:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] wide:gap-4 wide:space-y-0">
           {featured && (
             <motion.div
               key={`${featured.company}-${featured.title}`}
@@ -177,7 +177,7 @@ export default function Experience() {
               whileInView={{ opacity: 1 }}
               transition={{ duration: 0.4 }}
               viewport={{ once: true }}
-              className={`group cursor-pointer rounded border border-border border-l-2 border-l-accent bg-card/80 p-6 transition active:scale-[0.99] hover:border-t-accent/50 hover:border-r-accent/50 hover:border-b-accent/50 sm:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background`}
+              className={`group cursor-pointer wide:flex wide:flex-col rounded border border-border border-l-2 border-l-accent bg-card/80 p-6 transition active:scale-[0.99] hover:border-t-accent/50 hover:border-r-accent/50 hover:border-b-accent/50 sm:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-4 focus-visible:ring-offset-background`}
             >
               <div className="flex items-start gap-4 sm:gap-5">
                 <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded border border-border bg-background sm:h-16 sm:w-16">
@@ -283,7 +283,7 @@ export default function Experience() {
                 </div>
               ) : null}
 
-              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 wide:mt-auto wide:pt-6">
                 <div className="flex flex-wrap gap-2">
                   {featured.tags.map((tag) => (
                     <Badge
@@ -304,7 +304,7 @@ export default function Experience() {
           )}
 
           {restExperiences.length > 0 && (
-            <div className="grid gap-4 md:grid-cols-2">
+            <div className="grid gap-4 md:grid-cols-2 wide:grid-cols-1">
               {restExperiences.map((item, index) => {
 
                 return (

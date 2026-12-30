@@ -10,6 +10,7 @@ import CardDeck from "./CardDeck"
 import ProjectGlyph from "./ProjectGlyph"
 import InteractiveCard from "./ui/InteractiveCard"
 import { projects } from "@/app/data/projects"
+import { cardSpan, SPAN_CLASS } from "@/app/utils/cardSpan"
 
 export default function Projects() {
   // Home shows the featured subset (1 primary + 2×2 grid); /projects has everything.
@@ -31,14 +32,14 @@ export default function Projects() {
         </div>
 
         <div className="mt-10">
-          <CardDeck label="Projects" className="sm:grid sm:grid-cols-2 sm:gap-6">
+          <CardDeck label="Projects" className="sm:grid sm:grid-cols-2 sm:gap-6 wide:grid-cols-12 wide:gap-4">
               {primary && (
                   <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     transition={{ duration: 0.4 }}
                     viewport={{ once: true }}
-                    className="sm:col-span-2"
+                    className="sm:col-span-2 wide:col-span-7"
                   >
                   <InteractiveCard
                     pressable
@@ -116,6 +117,8 @@ export default function Projects() {
                       whileInView={{ opacity: 1 }}
                       transition={{ duration: 0.4, delay: index * 0.08 }}
                       viewport={{ once: true }}
+                      // One beside the lead project, then full rows of the rest.
+                      className={index === 0 ? "wide:col-span-5" : SPAN_CLASS[cardSpan(index - 1, rest.length - 1)]}
                     >
                     <InteractiveCard
                       pressable
@@ -166,6 +169,11 @@ export default function Projects() {
                           </a>
                         </div>
                       </div>
+                      {/* Beside the lead card on a monitor there is room for the longer
+                          description, as the lead has. */}
+                      {index === 0 ? (
+                        <p className="mt-4 hidden text-sm text-muted-foreground 2xl:block">{project.description}</p>
+                      ) : null}
                       <div className="mt-4 flex flex-wrap gap-2">
                         {project.tags.map((tag) => (
                           <Badge

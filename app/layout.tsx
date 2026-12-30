@@ -1,5 +1,6 @@
 import '@/app/globals.css'
 import '@/app/motion.css'
+import '@/app/wide.css'
 import { Funnel_Display, Funnel_Sans, Martian_Mono } from 'next/font/google'
 import ViewTransitions from './components/ViewTransitions'
 import LivingIcons from './components/LivingIcons'

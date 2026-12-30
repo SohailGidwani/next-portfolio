@@ -50,6 +50,8 @@ const config = {
     extend: {
       screens: {
         xs: "600px",
+        // Where the home page stops being a column and uses the screen.
+        wide: "1200px",
       },
       maxWidth: {
         content: "var(--w)",
