@@ -175,7 +175,7 @@ export default function Triumphs() {
               fill
               placeholder="blur"
               sizes="(min-width: 1200px) 45vw, 1px"
-              className={`object-contain p-6 transition-[opacity,transform] duration-300 ease-[var(--ease-arrive)] ${
+              className={`object-contain p-6 transition-[opacity,transform] duration-300 [transition-timing-function:var(--ease-arrive)] ${
                 pointed === win ? "opacity-100" : "scale-[0.985] opacity-0"
               }`}
             />

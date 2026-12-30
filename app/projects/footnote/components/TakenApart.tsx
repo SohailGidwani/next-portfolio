@@ -195,7 +195,7 @@ export default function TakenApart() {
             className="pointer-events-none absolute left-0 top-0"
           >
             <span
-              className={`-ml-2.5 -mt-2.5 grid h-5 w-5 place-items-center rounded-[4px] border font-mono text-[11px] transition-[background-color,color,transform] duration-300 ease-[var(--ease-spring)] ${
+              className={`-ml-2.5 -mt-2.5 grid h-5 w-5 place-items-center rounded-[4px] border font-mono text-[11px] transition-[background-color,color,transform] duration-300 [transition-timing-function:var(--ease-spring)] ${
                 part === p.id ? "scale-125 border-accent bg-accent text-on-accent" : "border-border bg-background text-foreground"
               }`}
             >

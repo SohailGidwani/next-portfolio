@@ -81,7 +81,7 @@ export default function MarvelShowcase({ heroes }: { heroes: Hero[] }) {
                         alt=""
                         fill
                         sizes={MEDIA[hero.shape].sizes}
-                        className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]"
+                        className="object-cover transition-transform duration-500 [transition-timing-function:var(--ease-out-soft)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]"
                       />
                     </motion.span>
                   </motion.span>

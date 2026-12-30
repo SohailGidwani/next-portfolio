@@ -243,7 +243,7 @@ export default function GlassesFigure({ fontClass }: { fontClass: string }) {
           className={`${fontClass} pointer-events-none absolute left-0 top-0 h-[288px] w-[576px] origin-top-left rounded-md bg-[#040805]/90 text-[22px] leading-6 transition-opacity duration-300 dark:bg-transparent`}
         >
           <div
-            className={`absolute inset-0 transition-[transform,opacity] duration-300 ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
+            className={`absolute inset-0 transition-[transform,opacity] duration-300 [transition-timing-function:var(--ease-out-soft)] motion-reduce:transition-none ${
               leaving ? "translate-y-8 opacity-0" : ""
             }`}
           >
@@ -279,7 +279,7 @@ export default function GlassesFigure({ fontClass }: { fontClass: string }) {
             type="button"
             aria-pressed={step === i}
             onClick={() => pick(i)}
-            className={`flex h-11 items-center gap-2 rounded border px-3 font-mono text-xs uppercase tracking-[0.12em] transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] ${
+            className={`flex h-11 items-center gap-2 rounded border px-3 font-mono text-xs uppercase tracking-[0.12em] transition-[color,background-color,border-color,transform] duration-150 [transition-timing-function:var(--ease-out-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] ${
               step === i
                 ? "border-accent/60 bg-accent/10 text-foreground"
                 : "border-border bg-transparent text-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground/30"

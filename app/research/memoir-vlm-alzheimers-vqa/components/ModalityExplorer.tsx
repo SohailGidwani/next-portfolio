@@ -74,7 +74,7 @@ export default function ModalityExplorer() {
                   aria-pressed={lane.on}
                   onClick={lane.toggle}
                   style={{ gridRow: i + 1 }}
-                  className={`col-start-1 flex h-11 items-center justify-between gap-2 rounded border px-3 font-mono text-xs uppercase tracking-[0.12em] transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] ${
+                  className={`col-start-1 flex h-11 items-center justify-between gap-2 rounded border px-3 font-mono text-xs uppercase tracking-[0.12em] transition-[color,background-color,border-color,transform] duration-150 [transition-timing-function:var(--ease-out-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] ${
                     lane.on
                       ? "border-accent/60 bg-accent/10 text-foreground"
                       : "border-border bg-transparent text-muted-foreground [@media(hover:hover)_and_(pointer:fine)]:hover:border-foreground/30"
@@ -139,7 +139,7 @@ export default function ModalityExplorer() {
 
 /** One input's path into fusion: solid and carrying signal when on, dashed and gated when masked. */
 function Lane({ on, encoder, row, delay }: { on: boolean; encoder: string; row: number; delay: number }) {
-  const fade = "transition-opacity duration-200 ease-[var(--ease-out-soft)]"
+  const fade = "transition-opacity duration-200 [transition-timing-function:var(--ease-out-soft)]"
   return (
     <div aria-hidden style={{ gridRow: row }} className="relative col-start-2 mx-2 h-11 sm:mx-3">
       <span

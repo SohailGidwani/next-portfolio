@@ -107,6 +107,14 @@
 .score[data-state="go"] .score-fill { transition: transform 1100ms var(--ease-spring); }
 .score[data-state="go"] .score-mark { transition: left 1100ms var(--ease-spring); }
 
+/* How far down the page you are. Browsers without scroll timelines simply do
+   not show it. */
+.reading-progress { transform: scaleX(0); }
+@supports (animation-timeline: scroll()) {
+  .reading-progress { animation: reading-progress linear both; }
+}
+@keyframes reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
 @media (prefers-reduced-motion: reduce) {
   [data-lively], [data-lively] > *, .sky-in, .win-stamp { animation: none !important; }
   .group:hover .row-lead, .key-row > [data-key] { transform: none; }

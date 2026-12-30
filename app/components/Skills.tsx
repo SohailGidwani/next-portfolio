@@ -318,7 +318,7 @@ export default function Skills() {
                     {places ? (
                       <ChevronDown
                         aria-hidden
-                        className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 ease-[var(--ease-out-soft)] ${isOpen ? "rotate-180 text-accent" : ""}`}
+                        className={`h-3.5 w-3.5 shrink-0 text-muted-foreground transition-transform duration-200 [transition-timing-function:var(--ease-out-soft)] ${isOpen ? "rotate-180 text-accent" : ""}`}
                       />
                     ) : null}
                     </Card>

@@ -1,20 +1,16 @@
-"use client"
-
-import { motion, useScroll, useSpring } from "framer-motion"
-
 /**
- * Thin accent hairline showing page scroll progress.
- * Render inside a sticky header bar; it pins itself to the bottom edge.
+ * Thin accent hairline showing page scroll progress. Driven by the browser's
+ * own scroll timeline (see motion.css), so it costs no script and never lags
+ * the page. Render inside a header bar; it pins itself to the bottom edge.
  */
 export default function ReadingProgress() {
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 180, damping: 30, restDelta: 0.001 })
-
   return (
-    <motion.div
+    <div
       aria-hidden
-      className="absolute bottom-[-1px] left-0 right-0 h-px origin-left bg-accent"
-      style={{ scaleX }}
+      className="reading-progress absolute bottom-[-1px] left-0 right-0 h-px origin-left bg-accent"
+      // Inline on purpose: the CSS minifier folds a stylesheet's timeline into
+      // the animation shorthand, which browsers then reject.
+      style={{ animationTimeline: "scroll(root)" }}
     />
   )
 }

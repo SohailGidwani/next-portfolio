@@ -163,7 +163,7 @@ export default function Navbar() {
           <span
             ref={markRef}
             aria-hidden
-            className="pointer-events-none absolute -bottom-1 left-0 h-px w-5 bg-accent opacity-0 transition-[transform,opacity] duration-500 ease-[var(--ease-spring)]"
+            className="pointer-events-none absolute -bottom-1 left-0 h-px w-5 bg-accent opacity-0 transition-[transform,opacity] duration-500 [transition-timing-function:var(--ease-spring)]"
           />
         </nav>
 

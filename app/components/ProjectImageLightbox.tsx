@@ -356,7 +356,7 @@ export default function ProjectImageLightbox({
                 className={
                   dragging
                     ? "object-contain"
-                    : "object-contain transition-transform duration-150 ease-[var(--ease-out-soft)]"
+                    : "object-contain transition-transform duration-150 [transition-timing-function:var(--ease-out-soft)]"
                 }
               />
             </div>

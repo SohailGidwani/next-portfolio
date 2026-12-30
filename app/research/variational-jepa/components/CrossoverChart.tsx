@@ -255,7 +255,7 @@ export default function CrossoverChart() {
               type="button"
               aria-pressed={task === i}
               onClick={() => show(i, run)}
-              className={`flex h-11 items-center rounded border px-3 uppercase transition-[color,background-color,border-color,transform] duration-150 ease-[var(--ease-out-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] ${
+              className={`flex h-11 items-center rounded border px-3 uppercase transition-[color,background-color,border-color,transform] duration-150 [transition-timing-function:var(--ease-out-soft)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-[0.97] ${
                 task === i ? "border-accent bg-accent/10 text-foreground" : "border-border text-muted-foreground hover:text-foreground"
               }`}
             >

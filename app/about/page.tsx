@@ -108,7 +108,7 @@ export default function AboutPage() {
                     fill
                     priority
                     sizes="(max-width: 1024px) 340px, 340px"
-                    className="object-cover object-[50%_18%] [filter:sepia(0.12)_saturate(1.06)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+                    className="object-cover object-[50%_18%] [filter:sepia(0.12)_saturate(1.06)] transition-transform duration-700 [transition-timing-function:var(--ease-out-soft)] group-hover:scale-[1.03]"
                   />
                   {/* The studio backdrop is a light grey gradient, which reads
                       as a sticker on a near-black page. A cutout is not an

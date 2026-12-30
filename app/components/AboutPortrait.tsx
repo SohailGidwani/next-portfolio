@@ -126,7 +126,7 @@ export default function AboutPortrait() {
               alt="Sohail Gidwani, professional portrait"
               fill
               sizes="(min-width: 1280px) 380px, 320px"
-              className="object-cover object-[50%_18%] [filter:sepia(0.12)_saturate(1.06)] transition-transform duration-700 ease-[var(--ease-out-soft)] group-hover:scale-[1.03]"
+              className="object-cover object-[50%_18%] [filter:sepia(0.12)_saturate(1.06)] transition-transform duration-700 [transition-timing-function:var(--ease-out-soft)] group-hover:scale-[1.03]"
               priority={false}
             />
             {/* Same grading as /about: the light studio backdrop is carried

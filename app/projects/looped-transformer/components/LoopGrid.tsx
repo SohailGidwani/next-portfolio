@@ -22,7 +22,7 @@ function Row({ row, shown, playing }: { row: LoopRow; shown: boolean; playing: b
             <span
               key={i}
               aria-hidden
-              className={`grid aspect-square min-w-0 place-items-center rounded-[3px] border transition-[opacity,transform] duration-200 ease-[var(--ease-out-soft)] motion-reduce:transition-none ${
+              className={`grid aspect-square min-w-0 place-items-center rounded-[3px] border transition-[opacity,transform] duration-200 [transition-timing-function:var(--ease-out-soft)] motion-reduce:transition-none ${
                 right ? "border-transparent bg-accent text-on-accent" : "border-muted-foreground/50 text-muted-foreground"
               } ${i + 1 === SCORED_LOOP ? "shadow-[0_0_0_2px_var(--bg),0_0_0_3px_var(--fg)]" : ""} ${
                 shown ? "scale-100 opacity-100" : "scale-[0.7] opacity-0"

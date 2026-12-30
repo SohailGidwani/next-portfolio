@@ -85,7 +85,7 @@ export default function GameShowcase({ games }: { games: Game[] }) {
                       alt=""
                       fill
                       sizes={POSTER_SIZES}
-                      className="object-cover transition-transform duration-500 ease-[var(--ease-out-soft)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]"
+                      className="object-cover transition-transform duration-500 [transition-timing-function:var(--ease-out-soft)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.04]"
                     />
                   </motion.div>
                 </motion.div>

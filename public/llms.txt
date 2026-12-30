@@ -7,6 +7,7 @@
 
 - [Homepage](https://sohailgidwani.app): Portfolio home with experience, projects, education, and contact
 - [Projects](https://sohailgidwani.app/projects): All shipped projects, from AI pipelines to full-stack apps
+- [Research](https://sohailgidwani.app/research): One published paper and two under review, each with its own page
 - [Resume PDF](https://sohailgidwani.app/documents/Sohail_Gidwani_Resume.pdf): Latest resume as a PDF
 - [Resume JSON](https://sohailgidwani.app/resume.json): Machine-readable resume (jsonresume.org v1 schema)
 - [MCP Server](https://sohailgidwani.app/api/mcp): POST JSON-RPC 2.0; resources: portfolio://profile, portfolio://projects, portfolio://experience, portfolio://education
@@ -26,7 +27,7 @@ Full-time AI Engineer, Machine Learning Engineer, LLM Engineer, Applied AI Engin
 ### What are Sohail's strongest proof points?
 - Built production RAG and chatbot systems at IIFL Finance (AskPandaAI; Certificate of Achievement from the CTO).
 - Built AI agent-builder infrastructure at Insaito using open-source LLMs and reusable OAuth/MCP foundations designed for a catalog of 100+ third-party apps.
-- Research Assistant at Keck School of Medicine of USC on MEMOIR-VLM, a multimodal Alzheimer's classification and question-answering model published in Frontiers in Computational Neuroscience (91.3% CN vs dementia balanced accuracy, 78.7% zero-shot on OASIS-3).
+- Research Assistant at Keck School of Medicine of USC with three papers on AI for Alzheimer's disease: MEMOIR-VLM (first author, published in Frontiers in Computational Neuroscience; 91.3% CN vs dementia balanced accuracy, 78.7% zero-shot on OASIS-3), Variational JEPA (second author, submitted to IEEE ISBI 2027) and Confidence Cones (second author, submitted to Frontiers in Applied Mathematics and Statistics).
 - Built Portage, an autonomous Flask → FastAPI migration agent that plans target architecture (creating new modules, not just rewriting files), with checkpoint-resume durability, network-off sandbox verification, 10/10 green on its K=5 development gates, and a frozen held-out set of three then-unseen repositories that scored 0/9 and is published beside the development result; all three later reached one strict autonomous development K1 green as development inputs, which is not held-out evidence. Active development closed in October 2026 with that remediation incomplete.
 - Built Knowledge Hub, a local-first OCR + pgvector + RAG document system with cited answers via Ollama.
 
@@ -38,7 +39,7 @@ POST JSON-RPC 2.0 to [the MCP endpoint](https://sohailgidwani.app/api/mcp) (reso
 
 ## Current Role
 
-Research Assistant at Keck School of Medicine of USC, working on multimodal deep learning for Alzheimer's disease classification and question answering using neuroimaging and clinical data (MEMOIR-VLM, published in Frontiers in Computational Neuroscience).
+Research Assistant at Keck School of Medicine of USC, since October 2025, working on AI for Alzheimer's disease from brain MRI and clinical data: multimodal diagnosis and question answering (MEMOIR-VLM, published), self-supervised 3D encoders (Variational JEPA, under review) and how much classifier accuracy varies with training size (Confidence Cones, under review).
 
 ## Key Skills
 
