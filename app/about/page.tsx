@@ -37,7 +37,7 @@ export default function AboutPage() {
 
       <main id="main-content">
         <section className="border-b border-border bg-card/40 py-16 sm:py-24">
-          <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center">
+          <div className="container mx-auto grid gap-12 px-4 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-center wide:grid-cols-[minmax(0,50rem)_340px] wide:justify-between">
             <div className="max-w-3xl">
               <h1 className="text-balance font-display text-4xl leading-tight text-foreground sm:text-5xl">
                 About
@@ -130,14 +130,14 @@ export default function AboutPage() {
         </section>
 
         <section className="section-y border-b border-border">
-          <div className="container mx-auto px-4">
+          <div className="container mx-auto px-4 wide:grid wide:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] wide:gap-12">
             <h2 className="font-display text-[2rem] leading-[1.05] tracking-[-0.02em] text-foreground sm:text-[2.75rem]">
               How I work
             </h2>
             {/* Rows, not three equal cards: each principle's name sits beside
                 its explanation, which reads as a list of beliefs rather than a
                 feature grid. */}
-            <div className="mt-10 max-w-4xl divide-y divide-border border-y border-border">
+            <div className="mt-10 max-w-4xl divide-y wide:mt-0 wide:max-w-none divide-border border-y border-border">
               {values.map((value) => (
                 <article
                   key={value.title}

@@ -99,7 +99,7 @@ You can sign up, write posts with markdown, preview them in real time, and publi
           {/* Header */}
           <div className="border-b border-border bg-card/40 py-16 sm:py-20">
             <div className="container mx-auto">
-              <div className="max-w-3xl">
+              <div data-doc-head className="max-w-3xl">
                 <h1
                   data-vt-title-target
                   className="font-display mb-5 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl"
@@ -124,7 +124,7 @@ You can sign up, write posts with markdown, preview them in real time, and publi
           {/* Content */}
           <div className="py-16 sm:py-20">
             <div className="container mx-auto">
-              <div className="max-w-3xl space-y-16">
+              <div data-doc className="max-w-3xl space-y-16">
 
                 {/* 01 — Preview */}
                 <section>

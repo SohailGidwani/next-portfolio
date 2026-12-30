@@ -29,7 +29,7 @@ export default function Loading() {
       {/* Content skeleton */}
       <div className="py-16 sm:py-20">
         <div className="container mx-auto">
-          <div className="max-w-3xl space-y-16">
+          <div data-doc className="max-w-3xl space-y-16">
             {[...Array(4)].map((_, i) => (
               <div key={i}>
                 {/* Section label */}

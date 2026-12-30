@@ -1,15 +1,19 @@
-/* The home page on laptops and monitors: a wider frame, with the type left at
-   its normal size. The width goes into columns, not into bigger things.
-   Below 1200px none of this applies. The hero keeps its own measure. */
+/* Laptops and monitors: a wider frame on every page, with the type left at its
+   normal size. The width goes into columns, not into bigger things. Below
+   1200px none of this applies. The hero keeps its own measure. */
 
 @media (min-width: 1200px) {
-  [data-frame] .container,
+  :root {
+    --frame: min(92vw, 1520px);
+  }
+
+  .container.container,
   [data-pair] {
-    max-width: min(92vw, 1520px);
+    max-width: var(--frame);
     padding-inline: 1rem;
   }
 
-  [data-frame] #hero .container {
+  #hero .container.container {
     max-width: 1080px;
     padding-inline: 36px;
   }
@@ -22,8 +26,84 @@
     margin-inline: auto;
   }
 
-  [data-pair] > section > .container {
+  [data-pair] > section > .container.container {
     max-width: none;
     padding-inline: 0;
+  }
+
+  /* Project and paper pages. The header puts its key figures on the right,
+     and the "on this page" rail lines up with the frame's right edge. */
+  [data-doc],
+  [data-doc-head] {
+    max-width: none;
+  }
+
+  [data-doc-head] {
+    display: grid;
+    grid-template-columns: minmax(0, 52rem) minmax(200px, 260px);
+    justify-content: space-between;
+    column-gap: 48px;
+    align-items: start;
+  }
+
+  [data-doc-head] > * {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  [data-doc-head] > .grid {
+    grid-column: 2;
+    grid-row: 1 / span 12;
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 1.75rem;
+    align-self: center;
+    justify-self: stretch;
+    margin: 0;
+  }
+
+  .doc-rail {
+    right: calc((100vw - var(--frame)) / 2 + 1rem);
+  }
+
+  /* The body leaves the rail its column. */
+  [data-doc] {
+    padding-right: 220px;
+  }
+
+  [data-doc] p:not(figure p),
+  [data-doc] ul.space-y-3 {
+    max-width: 44rem;
+  }
+}
+
+/* With room for a margin, each section's title sits in it and stays in view
+   while its section is read; what it introduces keeps its designed width. */
+@media (min-width: 1360px) {
+  [data-doc] > section:has(> h2) {
+    display: grid;
+    grid-template-columns: 200px minmax(0, 56rem);
+    column-gap: 48px;
+  }
+
+  [data-doc] > section:has(> h2) > * {
+    grid-column: 2;
+    min-width: 0;
+  }
+
+  [data-doc] > section > h2 {
+    grid-column: 1;
+    grid-row: 1 / span 40;
+    margin-bottom: 0;
+  }
+
+  [data-doc] > section > h2 > [data-stay] {
+    position: sticky;
+    top: 96px;
+    display: block;
+  }
+
+  [data-doc] > :not(section:has(> h2)) {
+    margin-left: 248px;
+    max-width: 56rem;
   }
 }

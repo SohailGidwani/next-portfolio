@@ -101,7 +101,7 @@ export default function KnowledgeHubDeepDivePage() {
         {/* ─── Header ─── */}
         <div className="border-b border-border bg-card/40 py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl">
+            <div data-doc-head className="max-w-3xl">
               <h1 className="font-display mb-5 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 Knowledge Hub: Technical Deep Dive
               </h1>
@@ -129,7 +129,7 @@ export default function KnowledgeHubDeepDivePage() {
         {/* ─── Content ─── */}
         <div className="py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl space-y-20">
+            <div data-doc className="max-w-3xl space-y-20">
 
               {/* 01 — Architecture Overview */}
               <MobileSection

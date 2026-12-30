@@ -148,7 +148,7 @@ export default function PortageDeepDivePage() {
         {/* ─── Header ─── */}
         <div className="border-b border-border bg-card/40 py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl">
+            <div data-doc-head className="max-w-3xl">
               <h1 className="font-display mb-5 text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 Portage: Technical Deep Dive
               </h1>
@@ -192,7 +192,7 @@ export default function PortageDeepDivePage() {
         {/* ─── Content ─── */}
         <div className="py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl space-y-20">
+            <div data-doc className="max-w-3xl space-y-20">
 
               {/* 01 · Architecture Overview */}
               {/* Never clamped: the architecture is the price of entry for

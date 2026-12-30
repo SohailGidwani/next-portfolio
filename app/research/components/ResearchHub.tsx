@@ -14,6 +14,7 @@ import InteractiveCard from "@/app/components/ui/InteractiveCard"
 import PageNav from "@/app/components/PageNav"
 import { ORCID_URL, SCHOLAR_URL } from "@/app/data/profiles"
 import { CARD_VISUALS } from "./cardVisuals"
+import { cardSpan, SPAN_CLASS } from "@/app/utils/cardSpan"
 import {
   getResearchRoots,
   getExtensions,
@@ -326,7 +327,7 @@ export default function ResearchHub() {
       {/* ─── Papers, grouped by status ─── */}
       <div className="py-16 sm:py-20">
         <div className="container mx-auto px-4">
-          <div className="max-w-5xl space-y-12">
+          <div className="max-w-5xl space-y-12 wide:max-w-none">
             {groups.map((group) => (
               <section key={group.label} aria-labelledby={`group-${group.label}`}>
                 <h2
@@ -335,14 +336,11 @@ export default function ResearchHub() {
                 >
                   {group.label}
                 </h2>
-                <div className={group.entries.length > 1 ? "grid gap-6 lg:grid-cols-2" : undefined}>
-                  {group.entries.map((root) => (
-                    <ResearchGroup
-                      key={root.id}
-                      root={root}
-                      idx={roots.indexOf(root)}
-                      compact={group.entries.length > 1}
-                    />
+                <div className={group.entries.length > 1 ? "grid gap-6 lg:grid-cols-2 wide:grid-cols-12 wide:gap-4" : undefined}>
+                  {group.entries.map((root, i, all) => (
+                    <div key={root.id} className={all.length > 1 ? SPAN_CLASS[cardSpan(i, all.length)] : undefined}>
+                      <ResearchGroup root={root} idx={roots.indexOf(root)} compact={all.length > 1} />
+                    </div>
                   ))}
                 </div>
               </section>

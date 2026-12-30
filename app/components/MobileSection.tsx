@@ -133,7 +133,7 @@ export default function MobileSection({
         id={id}
         className="mb-6 scroll-mt-24 font-display text-xl tracking-tight text-foreground sm:text-2xl"
       >
-        {label}
+        <span data-stay>{label}</span>
       </h2>
 
       {summary && !alwaysOpen && (

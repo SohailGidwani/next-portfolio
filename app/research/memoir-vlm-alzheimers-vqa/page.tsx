@@ -183,7 +183,7 @@ export default function MultiModalAlzheimersVQAPage() {
         {/* ─── Header ─── */}
         <div className="border-b border-border bg-card/40 py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl">
+            <div data-doc-head className="max-w-3xl">
               {/* The published title separates name and subtitle with an em
                   dash; the site renders it with a colon, as everywhere else. */}
               <h1 className="font-display mb-4 text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
@@ -306,7 +306,7 @@ export default function MultiModalAlzheimersVQAPage() {
         {/* ─── Content ─── */}
         <div className="py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl space-y-20">
+            <div data-doc className="max-w-3xl space-y-20">
               {/* 01 · Clinical Motivation */}
               <MobileSection
                 n="01" label="The clinical ask" id="section-01"

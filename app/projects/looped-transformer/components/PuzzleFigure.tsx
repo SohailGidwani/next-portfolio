@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { useHydrationSafeReducedMotion } from "@/app/hooks/useHydrationSafeReducedMotion"
 import { useSettledInView } from "@/app/hooks/useSettledInView"
@@ -58,7 +58,8 @@ const PATH_EDGES = PATH.map(([s, label, t]) => ({ key: `${s}-${t}`, label, under
 type Draw = { drawn: number; drawing: boolean }
 
 function Graph({ crop, draw, motionOn }: { crop: boolean; draw: Draw; motionOn: boolean }) {
-  const id = useId().replace(/[^a-zA-Z0-9_-]/g, "")
+  // Not useId(): its server and browser values can differ here.
+  const id = crop ? "puzzle-crop" : "puzzle"
   const arrow = `${id}-a`
   const arrowLit = `${id}-al`
   const fade = `${id}-f`

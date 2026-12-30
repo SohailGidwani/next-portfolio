@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { smoothScrollToId } from "@/app/utils/smoothScroll"
 
 /** Matches the `scroll-mt-24` on every section heading this rail targets. */
@@ -19,26 +19,56 @@ export type TocItem = {
  */
 export default function SectionTOC({ items }: { items: TocItem[] }) {
   const [active, setActive] = useState<string>(items[0]?.id ?? "")
+  // The page header uses the right side itself, so the rail waits for the
+  // first section to come up.
+  const [shown, setShown] = useState(false)
+  // A section picked here stays marked until the reader scrolls on: two short
+  // ones at the end of a page can share the same scroll position.
+  const picked = useRef<string | null>(null)
 
+  // The current section is the last one whose title has reached the upper
+  // part of the screen. Worked out from positions, not from crossing events,
+  // so a jump past several sections is right too.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id)
-          }
-        }
-      },
-      // Active band: a section counts as current while its label sits in the
-      // upper third of the viewport.
-      { rootMargin: "-15% 0px -65% 0px" }
-    )
-
-    for (const item of items) {
-      const el = document.getElementById(item.id)
-      if (el) observer.observe(el)
+    let raf = 0
+    const check = () => {
+      raf = 0
+      // Near the end the mark slides down the screen, so short last sections,
+      // which can never scroll up to it, still get their turn.
+      const vh = window.innerHeight
+      const left = document.documentElement.scrollHeight - vh - window.scrollY
+      const end = Math.min(1, Math.max(0, 1 - left / (vh * 0.6)))
+      const line = vh * (0.35 + 0.6 * end)
+      let current: string | null = null
+      items.forEach((item, i) => {
+        const box = document.getElementById(item.id)?.getBoundingClientRect()
+        // No size yet: the page is still behind its loading placeholder.
+        if (!box || !box.height) return
+        if (i === 0) setShown(box.top < vh * 0.35)
+        if (i === 0 || box.top <= line) current = item.id
+      })
+      if (current) setActive(picked.current ?? current)
     }
-    return () => observer.disconnect()
+    const schedule = () => {
+      if (!raf) raf = requestAnimationFrame(check)
+    }
+    const release = () => {
+      picked.current = null
+    }
+    check()
+    // Fires when the real page replaces the placeholder, and as images load.
+    const size = new ResizeObserver(schedule)
+    size.observe(document.body)
+    window.addEventListener("scroll", schedule, { passive: true })
+    window.addEventListener("resize", schedule)
+    for (const type of ["wheel", "touchmove", "keydown"]) window.addEventListener(type, release, { passive: true })
+    return () => {
+      cancelAnimationFrame(raf)
+      size.disconnect()
+      window.removeEventListener("scroll", schedule)
+      window.removeEventListener("resize", schedule)
+      for (const type of ["wheel", "touchmove", "keydown"]) window.removeEventListener(type, release)
+    }
   }, [items])
 
   // Not scrollIntoView: the browser's smooth behaviour ignores
@@ -47,13 +77,17 @@ export default function SectionTOC({ items }: { items: TocItem[] }) {
   // smoothScrollTo teleports for reduced motion and is distance-proportional,
   // which is what the navbar, hero, and command palette already do.
   const scrollTo = (id: string) => {
+    picked.current = id
+    setActive(id)
     smoothScrollToId(id, { offset: HEADING_OFFSET })
   }
 
   return (
     <nav
       aria-label="On this page"
-      className="fixed right-6 top-1/2 z-30 hidden max-w-[200px] -translate-y-1/2 min-[1200px]:block"
+      className={`doc-rail fixed top-1/2 z-30 hidden w-[180px] -translate-y-1/2 transition-[opacity,visibility] duration-200 min-[1200px]:block ${
+        shown ? "opacity-100" : "invisible opacity-0"
+      }`}
     >
       <p className="mb-3 pl-4 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
         On this page

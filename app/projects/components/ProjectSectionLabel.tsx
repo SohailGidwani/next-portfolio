@@ -15,7 +15,8 @@ export default function ProjectSectionLabel({
       id={id}
       className="mb-6 scroll-mt-24 font-display text-xl tracking-tight text-foreground sm:text-2xl"
     >
-      {label}
+      {/* The heading spans its section on wide screens; the words stay in view. */}
+      <span data-stay>{label}</span>
     </h2>
   )
 }

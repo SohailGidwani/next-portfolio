@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useId, useRef, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useHydrationSafeReducedMotion } from "@/app/hooks/useHydrationSafeReducedMotion"
 import { useSettledInView } from "@/app/hooks/useSettledInView"
 import { MODEL_NAMES, TASKS, type Model, type Pair } from "../data"
@@ -47,7 +47,8 @@ function spread(ys: number[], gap: number) {
 }
 
 function Chart({ g, vals, reveal, className }: { g: Layout; vals: Vals; reveal: number; className: string }) {
-  const clip = `${useId().replace(/[^a-zA-Z0-9_-]/g, "")}-reveal`
+  // Not useId(): its server and browser values can differ here.
+  const clip = `crossover-${g.W}-reveal`
   const [d0, d1] = vals.domain
   const Y = (v: number) => g.top + (1 - (v - d0) / (d1 - d0)) * (g.bottom - g.top)
   const fmt = (v: number) => v.toFixed(vals.decimals)

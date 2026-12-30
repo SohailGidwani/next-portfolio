@@ -6,6 +6,7 @@ import ProjectGlyph from "@/app/components/ProjectGlyph"
 import BreadcrumbStructuredData from "@/app/components/BreadcrumbStructuredData"
 import InteractiveCard from "@/app/components/ui/InteractiveCard"
 import { projects } from "@/app/data/projects"
+import { cardSpan, SPAN_CLASS } from "@/app/utils/cardSpan"
 
 export default function ProjectsPage() {
   return (
@@ -19,14 +20,14 @@ export default function ProjectsPage() {
       <div className="container mx-auto px-4 py-12">
         <div className="space-y-4">
           <h1 className="font-display text-4xl text-foreground sm:text-5xl">Projects</h1>
-          <p className="max-w-2xl text-base text-muted-foreground">
+          <p className="max-w-2xl text-pretty text-base text-muted-foreground">
             Everything I've shipped, from AI pipelines to full-stack apps. Click into any of them for the full story.
           </p>
         </div>
 
-        <div className="mt-10 grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-          {projects.map((project) => (
-            <div key={project.id} className="group block h-full">
+        <div className="mt-10 grid gap-6 md:grid-cols-2 wide:grid-cols-12 wide:gap-4">
+          {projects.map((project, i) => (
+            <div key={project.id} className={`group block h-full ${SPAN_CLASS[cardSpan(i, projects.length)]}`}>
               {/* The hover lift lives on this wrapper so the card's own transform
                   stays free for InteractiveCard's press feedback. */}
               <div className="h-full transition-transform duration-300 ease-out group-hover:-translate-y-1.5 motion-reduce:transition-none motion-reduce:group-hover:translate-y-0">

@@ -106,7 +106,7 @@ export default function ConfidenceConesPage() {
         {/* Header */}
         <div className="border-b border-border bg-card/40 py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl">
+            <div data-doc-head className="max-w-3xl">
               <h1 className="font-display mb-4 text-balance text-3xl font-bold leading-tight tracking-tight text-foreground sm:text-4xl lg:text-5xl">
                 How much does AI model performance vary with training sample size?
               </h1>
@@ -164,7 +164,7 @@ export default function ConfidenceConesPage() {
         {/* Content */}
         <div className="py-16 sm:py-20">
           <div className="container mx-auto px-4">
-            <div className="max-w-3xl space-y-20">
+            <div data-doc className="max-w-3xl space-y-20">
               <MobileSection n="01" label="The question" id="section-01" alwaysOpen>
                 <div className="mb-6 space-y-4 text-base leading-relaxed text-muted-foreground">
                   <p>
