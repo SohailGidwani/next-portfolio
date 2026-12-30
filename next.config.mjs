@@ -175,10 +175,17 @@ const nextConfig = {
         // under it resolve to a route that does not exist, which is a true
         // 404. Calling notFound() inside app/blogs was not enough: the root
         // loading.tsx starts streaming first, so the status went out as 200.
-        // app/blogs, /api/blogs and /admin/blogs are untouched; delete these
-        // two entries to bring the blog back.
+        // The admin page and its endpoints have no login, so they are hidden
+        // too, and the handlers refuse in production by themselves (see
+        // lib/blogClosed.ts). Add authentication before removing any of these.
         { source: '/blogs', destination: '/_hidden/blogs' },
         { source: '/blogs/:path*', destination: '/_hidden/blogs' },
+        ...(process.env.NODE_ENV === 'production'
+          ? ['/admin/:path*', '/api/blogs/:path*', '/api/uploads/:path*', '/api/images/:path*'].map((source) => ({
+              source,
+              destination: '/_hidden/blogs',
+            }))
+          : []),
       ],
     }
   },

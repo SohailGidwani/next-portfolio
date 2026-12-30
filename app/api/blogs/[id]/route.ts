@@ -1,10 +1,14 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { blogClosed } from '@/lib/blogClosed'
 import { initDb, pool } from '@/lib/db'
 
 export async function DELETE(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const closed = blogClosed()
+  if (closed) return closed
+
   try {
     await initDb()
     const resolvedParams = await params

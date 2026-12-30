@@ -1,7 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { blogClosed } from '@/lib/blogClosed'
 import { initDb, pool, slugify } from '@/lib/db'
 
 export async function GET(req: NextRequest) {
+  const closed = blogClosed()
+  if (closed) return closed
+
   try {
     await initDb()
     const { searchParams } = new URL(req.url)
@@ -27,6 +31,9 @@ export async function GET(req: NextRequest) {
 }
 
 export async function POST(req: NextRequest) {
+  const closed = blogClosed()
+  if (closed) return closed
+
   try {
     await initDb()
     const body = await req.json()

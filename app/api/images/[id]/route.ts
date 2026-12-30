@@ -1,4 +1,5 @@
 import { NextRequest } from 'next/server'
+import { blogClosed } from '@/lib/blogClosed'
 import { initDb, pool } from '@/lib/db'
 
 export const runtime = 'nodejs'
@@ -7,6 +8,9 @@ export async function GET(
   _req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  const closed = blogClosed()
+  if (closed) return closed
+
   await initDb()
   const resolvedParams = await params
   const id = Number(resolvedParams.id)

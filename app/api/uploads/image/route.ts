@@ -1,9 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
+import { blogClosed } from '@/lib/blogClosed'
 import { initDb, pool } from '@/lib/db'
 
 export const runtime = 'nodejs'
 
 export async function POST(req: NextRequest) {
+  const closed = blogClosed()
+  if (closed) return closed
+
   try {
     await initDb()
     const form = await req.formData()
