@@ -3,65 +3,69 @@
 import { useEffect, useRef, useState } from "react"
 import { useInView } from "framer-motion"
 
-interface AnimatedCounterProps {
-  value: number
-  suffix?: string
-  duration?: number
-  className?: string
-}
-
-export default function AnimatedCounter({
-  value,
-  suffix = "",
-  duration = 1500,
-  className = "",
-}: AnimatedCounterProps) {
-  // SSR the final value: the counter is an LCP candidate, and server-rendering
-  // "0" defers the real paint until hydration + a full count-up (measured as a
-  // 4.2s LCP). Painting the final value first keeps LCP at first render; the
-  // count-up then restarts from 0 as a pure enhancement.
-  const [count, setCount] = useState(value)
+/**
+ * A figure whose digits roll into place like a counter, one after another.
+ * The server sends the plain figure: it is an LCP candidate, so it must paint
+ * at once. The wheels exist only while they turn, so copied text, search
+ * engines and screen readers only ever get the real number.
+ */
+export default function AnimatedCounter({ text, className = "" }: { text: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null)
-  const isInView = useInView(ref, { once: true, margin: "-50px" })
-  const hasAnimated = useRef(false)
+  const inView = useInView(ref, { once: true, margin: "-50px" })
+  const [rolling, setRolling] = useState(false)
+  const played = useRef(false)
 
   useEffect(() => {
-    if (!isInView || hasAnimated.current) return
-    hasAnimated.current = true
+    if (!inView || played.current) return
+    played.current = true
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+    setRolling(true)
+  }, [inView])
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setCount(value)
-      return
-    }
-
-    setCount(0)
-    const startTime = Date.now()
-    const endValue = value
-
-    const animate = () => {
-      const now = Date.now()
-      const elapsed = now - startTime
-      const progress = Math.min(elapsed / duration, 1)
-
-      // Ease out cubic
-      const easeOut = 1 - Math.pow(1 - progress, 3)
-      const currentValue = Math.floor(easeOut * endValue)
-
-      setCount(currentValue)
-
-      if (progress < 1) {
-        requestAnimationFrame(animate)
-      } else {
-        setCount(endValue)
-      }
-    }
-
-    requestAnimationFrame(animate)
-  }, [isInView, value, duration])
+  useEffect(() => {
+    if (!rolling || !ref.current) return
+    const wheels = Array.from(ref.current.querySelectorAll<HTMLElement>("[data-wheel]"))
+    const runs = wheels.map((wheel, i) =>
+      wheel.animate(
+        [{ transform: `translateY(${Number(wheel.dataset.wheel) * 100}%)` }, { transform: "translateY(0)" }],
+        { duration: 900 + i * 120, delay: i * 70, easing: "cubic-bezier(0.23, 1, 0.32, 1)", fill: "backwards" },
+      ),
+    )
+    Promise.all(runs.map((r) => r.finished)).then(
+      () => setRolling(false),
+      () => {},
+    )
+    return () => runs.forEach((r) => r.cancel())
+  }, [rolling])
 
   return (
     <span ref={ref} className={className}>
-      {count}{suffix}
+      {rolling ? (
+        <>
+          <span className="sr-only">{text}</span>
+          <span aria-hidden>
+            {text.split("").map((char, i) => {
+              if (!/\d/.test(char)) return <span key={i}>{char}</span>
+              // A low digit goes once round first, or a 0 or 1 would barely move.
+              const steps = Number(char) + (Number(char) < 3 ? 10 : 0)
+              return (
+                <span key={i} className="inline-block overflow-hidden align-bottom">
+                  <span data-wheel={steps} className="relative inline-block">
+                    {Array.from({ length: steps }, (_, n) => (
+                      <span key={n} className="absolute left-0" style={{ bottom: `${(steps - n) * 100}%` }}>
+                        {n % 10}
+                      </span>
+                    ))}
+                    {char}
+                  </span>
+                </span>
+              )
+            })}
+          </span>
+        </>
+      ) : (
+        text
+      )}
     </span>
   )
 }

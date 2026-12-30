@@ -133,10 +133,10 @@ function ResearchCard({ entry, compact = false }: { entry: ResearchEntry; compac
         </div>
         {Visual ? (
           <div
-            className={`mt-5 sm:mt-4 ${
-              compact
-                ? "lg:order-first lg:mb-1 lg:flex lg:h-60 lg:items-center lg:justify-center lg:rounded lg:border lg:border-border lg:bg-background lg:px-4 lg:[&>div]:flex-row lg:[&>div]:items-center lg:[&>div]:gap-5"
-                : ""
+            // The drawing sits on the page colour, a panel inset in the card.
+            // Its legend goes under it until there is room beside it.
+            className={`mt-5 flex items-center justify-center rounded border border-border bg-background px-4 py-5 sm:mt-4 sm:px-6 [&>div]:flex-col [&>div]:items-center [&>div]:gap-3 lg:[&>div]:flex-row lg:[&>div]:gap-5 ${
+              compact ? "lg:order-first lg:mb-1 lg:h-60 lg:px-4 lg:py-0" : ""
             }`}
           >
             <Visual replay={replay} />

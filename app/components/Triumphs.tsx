@@ -127,7 +127,7 @@ export default function Triumphs() {
             >
               <span className="font-mono text-[11px] tracking-[0.2em] text-accent">{win.year}</span>
               <span className="min-w-0">
-                <span className="block font-display text-base text-foreground sm:text-lg">
+                <span className="row-lead block font-display text-base text-foreground sm:text-lg">
                   {win.title}
                 </span>
                 <span className="mt-0.5 block text-xs text-muted-foreground">
@@ -171,6 +171,12 @@ export default function Triumphs() {
                 className="object-contain"
                 sizes="(max-width: 1024px) 100vw, 700px"
               />
+              <span
+                aria-hidden
+                className="win-stamp absolute bottom-3 right-3 rounded-[3px] border-2 border-accent bg-background/90 px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-accent sm:bottom-5 sm:right-5 sm:text-xs"
+              >
+                {selected.tag} · {selected.year}
+              </span>
             </div>
             <p className="text-sm text-muted-foreground">{selected.description}</p>
           </DialogContent>

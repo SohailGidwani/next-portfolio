@@ -9,6 +9,7 @@ import ProjectSectionLabel from "@/app/projects/components/ProjectSectionLabel"
 import SectionTOC from "@/app/components/SectionTOC"
 import MobileChapterNav from "@/app/components/MobileChapterNav"
 import GlassesFigure from "./components/GlassesFigure"
+import TakenApart from "./components/TakenApart"
 import phoneDraft from "@/public/images/footnote/phone-draft.png"
 import agentPrep from "@/public/images/footnote/asi-meeting-prep.png"
 
@@ -231,7 +232,8 @@ export default function FootnotePage() {
 
                 <section>
                   <ProjectSectionLabel n="04" label="How it works" id="section-04" />
-                  <ol className="grid gap-3 sm:grid-cols-4">
+                  <TakenApart />
+                  <ol className="mt-6 grid gap-3 sm:grid-cols-4">
                     {flow.map((node) => (
                       <li key={node.tag} className="rounded border border-border bg-card p-4">
                         <p className="mb-1.5 font-mono text-[11px] uppercase tracking-[0.14em] text-accent">{node.tag}</p>

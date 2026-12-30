@@ -1,18 +1,16 @@
 "use client"
 
-import dynamic from "next/dynamic"
 import { motion } from "framer-motion"
 import { ArrowDown, ArrowUpRight, Github, Linkedin } from "lucide-react"
 import { triggerHaptic } from "./ui/haptics"
 import { smoothScrollToId } from "@/app/utils/smoothScroll"
 import AnimatedCounter from "./AnimatedCounter"
 import HeroName from "./HeroName"
-
-const PenPlotter = dynamic(() => import("./PenPlotter"), { ssr: false })
+import LooseStop from "./LooseStop"
 
 function RoleBadge() {
   return (
-    <span data-hero-badge className="inline-flex items-center gap-2 rounded border border-border bg-transparent px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-foreground sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.18em]">
+    <span data-solid className="inline-flex items-center gap-2 rounded border border-border bg-transparent px-3 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-foreground sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.18em]">
       <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
       <span className="whitespace-nowrap">Agentic AI/ML Engineer</span>
     </span>
@@ -21,16 +19,14 @@ function RoleBadge() {
 
 function HeroStats() {
   const items: {
-    value?: number
-    suffix?: string
-    text?: string
+    text: string
     label: string
     href?: string
   }[] = [
     // Counted from 19 June 2023 (IIFL) and includes the Keck research role, so
     // the label says engineering experience: production work alone is ~2y2m.
-    { value: 3, suffix: "+", label: "Years of engineering experience", href: "#experience" },
-    { value: 3, label: "Enterprise AI systems shipped", href: "#experience" },
+    { text: "3+", label: "Years of engineering experience", href: "#experience" },
+    { text: "3", label: "Enterprise AI systems shipped", href: "#experience" },
     // Outcome, not corpus size: 2,363 subjects measured the dataset, not the
     // work. The figure is the CN vs dementia head of the published paper's
     // corrected model; the earlier 93.3% had CDR-SB among its inputs and is
@@ -44,21 +40,17 @@ function HeroStats() {
   ]
 
   return (
-    <div className="mt-10 w-full border-t border-border pt-8 sm:mt-14 sm:pt-10 md:mt-16 md:pt-12">
+    <div data-solid="rule" className="mt-10 w-full border-t border-border pt-8 sm:mt-14 sm:pt-10 md:mt-16 md:pt-12">
       <div className="grid grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4 md:gap-6 lg:gap-10">
         {items.map((item) => (
           <a
             key={item.label}
             href={item.href}
             className="group min-w-0 text-left md:text-center"
-            aria-label={`${item.value !== undefined ? `${item.value}${item.suffix ?? ""}` : item.text ?? ""} ${item.label}; view evidence`}
+            aria-label={`${item.text} ${item.label}; view evidence`}
           >
             <p className="font-display text-[clamp(1.15rem,3.2vw,2.65rem)] leading-none tracking-[-0.02em] text-foreground">
-              {item.value !== undefined ? (
-                <AnimatedCounter value={item.value} suffix={item.suffix ?? ""} duration={1100} />
-              ) : (
-                item.text
-              )}
+              <AnimatedCounter text={item.text} />
             </p>
             <p className="mt-1.5 font-mono text-[11px] font-medium uppercase leading-snug tracking-[0.14em] text-muted-foreground transition group-hover:text-foreground sm:mt-2 sm:text-xs">
               {item.label}
@@ -94,9 +86,8 @@ export default function Hero() {
       id="hero"
       className="relative min-h-[100svh] border-b border-border pt-[calc(var(--nav-h)+1.25rem)]"
     >
-      <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden>
-        <PenPlotter />
-      </div>
+      {/* data-solid marks what the loose full stop can land on. */}
+      <LooseStop />
 
       <div className="container relative z-[1] mx-auto flex min-h-[calc(100svh-var(--nav-h)-1.25rem)] flex-col items-start justify-center pb-16 pt-6 text-left sm:pb-20 md:items-center md:text-center">
         <div className="hero-enter flex flex-col items-start md:items-center" style={{ animationDelay: "0.05s" }}>
@@ -111,6 +102,7 @@ export default function Hero() {
             stub under a 563px first line (spread 446). Balanced it sets
             339/341, spread 2. Mobile already broke evenly and is unaffected. */}
         <p
+          data-solid="text"
           className="hero-enter mt-5 max-w-xl text-balance text-[14px] font-normal leading-relaxed text-muted-foreground sm:mt-8 sm:text-[15px] md:mx-auto md:mt-10 md:px-1"
           style={{ animationDelay: "0.35s" }}
         >
@@ -128,7 +120,7 @@ export default function Hero() {
             <span className="absolute inset-0 animate-ping rounded-full bg-accent/70" />
             <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
           </span>
-          <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
+          <p data-solid="text" className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground sm:text-xs sm:tracking-[0.2em]">
             <span className="block whitespace-nowrap text-foreground/80 sm:inline sm:text-muted-foreground">
               Open to full-time roles
             </span>
@@ -144,6 +136,7 @@ export default function Hero() {
           style={{ animationDelay: "0.45s" }}
         >
           <motion.button
+            data-solid
             type="button"
             onClick={scrollToProjects}
             className="inline-flex min-w-0 max-sm:min-h-9 items-center justify-center gap-1 rounded bg-foreground px-3 py-2 text-xs font-semibold text-background transition hover:opacity-90 sm:min-h-0 sm:gap-2 sm:px-8 sm:py-3.5 sm:text-sm"
@@ -154,6 +147,7 @@ export default function Hero() {
             <ArrowDown className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
           </motion.button>
           <motion.a
+            data-solid
             href="/documents/Sohail_Gidwani_Resume.pdf"
             target="_blank"
             rel="noreferrer"
@@ -168,6 +162,7 @@ export default function Hero() {
           </motion.a>
           <div className="col-span-1 flex w-full min-w-0 justify-start gap-2 max-sm:row-start-2 sm:contents">
             <motion.a
+              data-solid
               href="https://github.com/SohailGidwani"
               target="_blank"
               rel="noreferrer"
@@ -181,6 +176,7 @@ export default function Hero() {
               <ArrowUpRight className="h-3.5 w-3.5 shrink-0 sm:h-4 sm:w-4" aria-hidden />
             </motion.a>
             <motion.a
+              data-solid
               href="https://linkedin.com/in/sohail-gidwani"
               target="_blank"
               rel="noreferrer"

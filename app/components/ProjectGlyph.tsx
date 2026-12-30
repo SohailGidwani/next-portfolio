@@ -439,7 +439,7 @@ export default function ProjectGlyph({ id, className = "" }: { id: string; class
     <div
       ref={ref}
       data-live={live}
-      className={`glyph-frame rounded border border-border/60 bg-background/40 px-4 py-3 ${className}`}
+      className={`glyph-frame rounded border border-border bg-background px-4 py-3 ${className}`}
     >
       <svg viewBox="0 0 320 72" role="img" aria-label={entry.label} className="w-full">
         <defs>

@@ -1,6 +1,8 @@
 import Image, { StaticImageData } from "next/image"
 import { Calendar, MapPin } from "lucide-react"
 import SectionHeading from "./SectionHeading"
+import KeyRow from "./KeyRow"
+import ScoreRule from "./ScoreRule"
 import uscLogo from "@/public/images/USC.jpg"
 import tsecLogo from "@/public/images/TSEC.jpeg"
 
@@ -9,6 +11,8 @@ interface EducationItem {
   institution: string
   year: string
   cgpa: string
+  score: number
+  max: number
   description: string
   location?: string
   achievements?: string[]
@@ -22,6 +26,8 @@ const education: EducationItem[] = [
     institution: "University of Southern California",
     year: "Aug 2025 - May 2027",
     cgpa: "GPA - 3.83 / 4.0",
+    score: 3.83,
+    max: 4,
     location: "Los Angeles, CA, USA",
     description: "Advanced studies in AI systems, retrieval, and large-scale software engineering.",
     achievements: [],
@@ -33,6 +39,8 @@ const education: EducationItem[] = [
     institution: "University of Mumbai - TSEC",
     year: "Aug 2019 - May 2023",
     cgpa: "CGPA - 9.05 / 10",
+    score: 9.05,
+    max: 10,
     location: "Mumbai, India",
     description:
       "Focus on AI/ML, cloud computing, and full-stack development with strong academic performance.",
@@ -53,7 +61,7 @@ export default function Education() {
             ledger. They open nothing, so they carry no hover state. */}
         <div className="mt-12 grid gap-4 md:grid-cols-2">
           {education.map((item) => (
-            <article key={item.degree} className="flex h-full flex-col rounded border border-border bg-card/80 p-5 sm:p-6">
+            <article key={item.degree} data-icons className="flex h-full flex-col rounded border border-border bg-card/80 p-5 sm:p-6">
               <div className="flex items-center gap-3">
                 <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded border border-border bg-background">
                   <Image src={item.logo} alt={`${item.institution} logo`} fill placeholder="blur" className="object-cover" sizes="40px" />
@@ -78,15 +86,18 @@ export default function Education() {
                 <span className="font-mono uppercase tracking-[0.15em] text-accent">{item.cgpa}</span>
               </div>
 
+              <ScoreRule score={item.score} max={item.max} />
+
               <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{item.description}</p>
 
               {item.courses && item.courses.length > 0 ? (
                 <div className="mt-5">
                   <p className="font-mono text-xs uppercase tracking-[0.22em] text-muted-foreground">Coursework</p>
-                  <div className="mt-2 flex flex-wrap gap-1.5">
+                  <KeyRow className="mt-2 flex flex-wrap gap-1.5">
                     {item.courses.map((course) => (
                       <span
                         key={course}
+                        data-key
                         /* No tracking on phones (and a size down on the
                            narrowest): inside the card the longest course name
                            is otherwise a few pixels wider than the card, so
@@ -97,7 +108,7 @@ export default function Education() {
                         {course}
                       </span>
                     ))}
-                  </div>
+                  </KeyRow>
                 </div>
               ) : null}
             </article>

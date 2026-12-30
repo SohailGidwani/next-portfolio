@@ -298,6 +298,7 @@ export default function Skills() {
                           alt=""
                           width={22}
                           height={22}
+                          data-hop
                           className={`h-[22px] w-[22px] object-contain ${
                             step.invertInDark ? "dark:invert" : ""
                           }`}

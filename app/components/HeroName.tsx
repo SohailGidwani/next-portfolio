@@ -287,6 +287,8 @@ export default function HeroName({ className, flyClass }: { className: string; f
     // Capture, so a scroll anywhere on the page is heard.
     document.addEventListener("scroll", schedule, { passive: true, capture: true })
     window.addEventListener("resize", schedule)
+    // The loose full stop knocks letters about; the copies follow them.
+    window.addEventListener("hero:nudge", schedule)
 
     return () => {
       cancelled = true
@@ -295,6 +297,7 @@ export default function HeroName({ className, flyClass }: { className: string; f
       resize.disconnect()
       document.removeEventListener("scroll", schedule, { capture: true })
       window.removeEventListener("resize", schedule)
+      window.removeEventListener("hero:nudge", schedule)
       running = false
       fly.style.visibility = "hidden"
       if (lastLogo) lastLogo.style.opacity = ""
@@ -335,7 +338,7 @@ export default function HeroName({ className, flyClass }: { className: string; f
         ? createPortal(
             <div ref={flyRef} aria-hidden className="pointer-events-none invisible fixed left-0 top-0 z-50 print:hidden">
               {[...KEPT.map((i) => NAME[i]), ""].map((ch, i) => (
-                <div key={i} data-clone className={`absolute left-0 top-0 origin-top-left whitespace-nowrap will-change-transform ${flyClass}`}>
+                <div key={i} data-clone={ch ? "letter" : "stop"} className={`absolute left-0 top-0 origin-top-left whitespace-nowrap will-change-transform ${flyClass}`}>
                   {ch ? <span>{ch}</span> : <span className={`block ${SQUARE}`} />}
                 </div>
               ))}

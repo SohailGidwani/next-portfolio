@@ -6,6 +6,7 @@ import {
   ExtrudeGeometry,
   Group,
   Mesh,
+  type Object3D,
   MeshPhysicalMaterial,
   Path,
   Shape,
@@ -103,10 +104,22 @@ export function g2Materials() {
 
 export type G2Materials = ReturnType<typeof g2Materials>
 
-/** The glasses, plus the two temple arms separately so the wearer's view can fade them. */
+export type G2PartName = "lens" | "touch" | "arm" | "frame"
+
+/** One piece of the assembly and where it goes, in its parent's axes, when taken apart. */
+export type G2Part = { object: Object3D; name?: G2PartName; side: number; home: Vector3; apart: Vector3 }
+
+/**
+ * The glasses, plus the two temple arms separately so the wearer's view can
+ * fade them, and every piece with its exploded offset. Only outside parts are
+ * modelled: there is no teardown to copy the insides from.
+ */
 export function buildG2(mat: G2Materials = g2Materials()) {
   const g = new Group()
   const temples: Group[] = []
+  const parts: G2Part[] = []
+  const part = (object: Object3D, side: number, apart: [number, number, number], name?: G2PartName) =>
+    parts.push({ object, name, side, home: object.position.clone(), apart: new Vector3(...apart) })
   const bevel = { depth: DEPTH - 1.2, bevelEnabled: true, bevelThickness: 0.6, bevelSize: 0.5, bevelSegments: 4, curveSegments: 64, steps: 1 }
 
   for (const side of [-1, 1]) {
@@ -120,6 +133,7 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     const rim = new Mesh(rimGeo, mat.frame)
     rim.position.x = cx
     g.add(rim)
+    part(rim, side, [side * 9, 0, 0], "frame")
 
     // Lens: thin, slightly curved, inset in the rim.
     const lensGeo = new ShapeGeometry(new Shape(lensOutline(side, 0.6)), 48)
@@ -134,6 +148,7 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     lens.position.x = cx
     lens.renderOrder = 2
     g.add(lens)
+    part(lens, side, [side * 9, 0, 34], "lens")
 
     // Hinge block at the outer top corner, with a lighter inset on the front face.
     const endX = side * (CX + LENS_W / 2 + RIM - 1.2)
@@ -143,9 +158,11 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     const block = new Mesh(blockGeo, mat.frame)
     block.position.set(endX, endY, 2.2 - WRAP * endX * endX)
     g.add(block)
+    part(block, side, [side * 22, 0, -4], "frame")
     const inset = new Mesh(new ExtrudeGeometry(roundedRectShape(2.6, 3.8, 0.7), { depth: 0.4, bevelEnabled: false }), mat.inset)
     inset.position.set(endX + side * 0.2, endY + 0.6, 2.85 - WRAP * endX * endX)
     g.add(inset)
+    part(inset, side, [side * 22, 0, 8])
 
     // Temple: an ordinary flat temple seen in side profile (z, y), extruded across its
     // thickness, bending down behind the ear. Only the tip is a little thicker, where G2
@@ -176,6 +193,7 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     tip.position.set(-len - 12.5, -5.6, 0)
     tip.rotation.z = Math.atan2(drop, 22) * 0.92
     profile.add(tip)
+    part(tip, side, [-26, 0, 0], "touch")
     // Touch area on the outer face of the tip.
     const panelGeo = new ExtrudeGeometry(roundedRectShape(15, 3.6, 1.8), { depth: 0.3, bevelEnabled: false })
     panelGeo.translate(0, 0, -0.15)
@@ -183,12 +201,14 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     panel.position.set(-len - 13.5, -6.1, -side * (TIP_T / 2 + 0.6))
     panel.rotation.z = tip.rotation.z
     profile.add(panel)
+    part(panel, side, [-26, 0, -side * 14], "touch")
     const templeArm = new Group()
     templeArm.add(profile)
     templeArm.position.set(endX + side * 0.4, endY, z0)
     templeArm.rotation.y = side * 0.05 // slight outward splay
     g.add(templeArm)
     temples.push(templeArm)
+    part(templeArm, side, [side * 26, 0, -26], "arm")
 
     // Nose pad on a short wire arm behind the rim, near the bridge.
     const pad = new Mesh(new SphereGeometry(1, 24, 16), mat.pad)
@@ -197,10 +217,12 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     pad.position.set(padX, -4, -7 - WRAP * padX * padX)
     pad.rotation.set(0, side * -0.6, side * 0.25)
     g.add(pad)
+    part(pad, side, [side * 3, -4, -22])
     const wire = new Mesh(new CylinderGeometry(0.45, 0.45, 7.5, 10), mat.wire)
     wire.position.set(side * (GAP / 2 + 1.2), -1.2, -4 - WRAP * padX * padX)
     wire.rotation.set(1.0, 0, side * 0.5)
     g.add(wire)
+    part(wire, side, [side * 3, -2, -11])
   }
 
   // Bridge: a solid bar across the upper third, following the shallow arch of the brow.
@@ -213,9 +235,11 @@ export function buildG2(mat: G2Materials = g2Materials()) {
     bp.setY(i, bp.getY(i) + 1.2 * (1 - Math.min(1, Math.abs(x) / (bridgeLen / 2)) ** 2))
   }
   bend(bridgeGeo, 0)
-  g.add(new Mesh(bridgeGeo, mat.frame))
+  const bridge = new Mesh(bridgeGeo, mat.frame)
+  g.add(bridge)
+  part(bridge, 0, [0, 17, 0], "frame")
 
-  return { group: g, temples }
+  return { group: g, temples, parts }
 }
 
 /** Centre of the +x lens's inner surface, where the display sits. */

@@ -2,7 +2,7 @@
 
 import { useTheme } from "next-themes"
 import { Moon, Sun } from "lucide-react"
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { AnimatePresence, motion } from "framer-motion"
 import { triggerHaptic } from "./ui/haptics"
 import { switchTheme } from "@/app/utils/themeFade"
@@ -19,6 +19,8 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
     setMounted(true)
   }, [])
 
+  // The new icon rises only after a press, never on page load.
+  const pressed = useRef(false)
   const isDark = resolvedTheme === "dark"
 
   /**
@@ -28,6 +30,7 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
    */
   const toggleTheme = () => {
     triggerHaptic()
+    pressed.current = true
     switchTheme(resolvedTheme, setTheme)
   }
 
@@ -53,12 +56,12 @@ export default function ThemeToggle({ variant = "icon" }: ThemeToggleProps) {
       >
         {isDark ? (
           <>
-            <Sun className="h-3.5 w-3.5" />
+            <span key="sun" className={`flex ${pressed.current ? "sky-in" : ""}`}><Sun className="h-3.5 w-3.5" /></span>
             Light
           </>
         ) : (
           <>
-            <Moon className="h-3.5 w-3.5" />
+            <span key="moon" className={`flex ${pressed.current ? "sky-in" : ""}`}><Moon className="h-3.5 w-3.5" /></span>
             Dark
           </>
         )}

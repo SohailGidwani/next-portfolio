@@ -1,6 +1,8 @@
 import '@/app/globals.css'
+import '@/app/motion.css'
 import { Funnel_Display, Funnel_Sans, Martian_Mono } from 'next/font/google'
 import ViewTransitions from './components/ViewTransitions'
+import LivingIcons from './components/LivingIcons'
 import { Analytics } from "@vercel/analytics/react"
 import { SpeedInsights } from "@vercel/speed-insights/next"
 import { ThemeProvider } from './components/ThemeProvider'
@@ -274,6 +276,7 @@ export default function RootLayout({
       <body className={`${fd.variable} ${fb.variable} ${fm.variable} font-body`}>
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <ViewTransitions />
+          <LivingIcons />
           <FaviconSync />
           <ThemeColorSync />
           {children}

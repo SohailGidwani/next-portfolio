@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { useReducedMotion } from "framer-motion"
+import { useHydrationSafeReducedMotion } from "@/app/hooks/useHydrationSafeReducedMotion"
 import { useSettledInView } from "@/app/hooks/useSettledInView"
 
 // The JEPA idea at card size, the same story as the paper page's step-through
@@ -131,7 +132,8 @@ export default function JepaFlow({ replay }: { replay: number }) {
   }, [inView, replay, reduce])
 
   const at = (p: Phase) => PHASES.indexOf(phase) >= PHASES.indexOf(p)
-  const animate = !reduce
+  // Inline styles must match the server, which cannot know the setting.
+  const animate = !useHydrationSafeReducedMotion()
 
   return (
     <div ref={ref} className="flex items-center gap-4 sm:flex-col sm:items-start sm:gap-3">

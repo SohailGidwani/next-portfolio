@@ -32,6 +32,34 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const [atTop, setAtTop] = useState(true)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
+  const navRef = useRef<HTMLElement>(null)
+  const markRef = useRef<HTMLSpanElement>(null)
+
+  // One underline for the whole menu: it slides from the section you left to
+  // the one you reached. Measured, because the labels differ in width.
+  useEffect(() => {
+    const nav = navRef.current
+    const mark = markRef.current
+    if (!nav || !mark) return
+    const place = () => {
+      const item = nav.querySelector<HTMLElement>("[aria-current]")
+      // From nothing (the hero) it fades in where it belongs, without a trip.
+      const arriving = mark.style.opacity !== "1"
+      if (item) {
+        if (arriving) mark.style.transitionProperty = "opacity"
+        mark.style.transform = `translateX(${item.offsetLeft + item.offsetWidth / 2 - 10}px)`
+        if (arriving) {
+          void mark.offsetWidth
+          mark.style.transitionProperty = ""
+        }
+      }
+      mark.style.opacity = item ? "1" : "0"
+    }
+    place()
+    const watch = new ResizeObserver(place)
+    watch.observe(nav)
+    return () => watch.disconnect()
+  }, [activeSection])
 
   useEffect(() => {
     const update = () => setAtTop(window.scrollY <= 8)
@@ -104,7 +132,8 @@ export default function Navbar() {
         </div>
 
         <nav
-          className="hidden min-h-0 items-center justify-center gap-4 min-[901px]:flex xl:gap-6"
+          ref={navRef}
+          className="relative hidden min-h-0 items-center justify-center gap-4 min-[901px]:flex xl:gap-6"
           aria-label="Main navigation"
         >
           {navItems.map((item) =>
@@ -122,17 +151,20 @@ export default function Navbar() {
                 key={item.id}
                 type="button"
                 onClick={() => scrollToSection(item.id)}
+                aria-current={activeSection === item.id ? "location" : undefined}
                 className={`relative font-body text-[11px] font-medium uppercase tracking-[0.08em] transition-colors ${
                   activeSection === item.id ? "text-foreground" : "text-muted-foreground hover:text-foreground"
                 }`}
               >
                 {item.label}
-                {activeSection === item.id ? (
-                  <span className="absolute -bottom-1 left-0 right-0 mx-auto h-px max-w-[1.25rem] bg-accent" />
-                ) : null}
               </button>
             ),
           )}
+          <span
+            ref={markRef}
+            aria-hidden
+            className="pointer-events-none absolute -bottom-1 left-0 h-px w-5 bg-accent opacity-0 transition-[transform,opacity] duration-500 ease-[var(--ease-spring)]"
+          />
         </nav>
 
         <div className="flex items-center justify-end gap-2 sm:gap-3">
