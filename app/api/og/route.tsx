@@ -1,8 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
 
-export const runtime = 'edge'
-
 // The site's dark theme: near-black ground, teal-blue accent, cool greys.
 const ACCENT = '#35b8d4'
 const BG = '#07080b'
